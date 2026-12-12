@@ -243,3 +243,138 @@ img {
     font-size: clamp(3rem, min(11.2vw - 34px, 14vw - 5vh - 34px), 7rem);
   }
 }
+
+/* ==========================================================================
+   MOBILE MENU (phones and tablets, below lg)
+   Dark navy, blue light streaks in two corners, a glowing pill on the active
+   link, white "Let's Talk" pill. Colours are measured from the menu mockup.
+   Sizes are in em of .m-menu-body's font-size (the label size): about 24px on
+   a phone, smaller on narrow or short screens, 30px max on tablets.
+   ========================================================================== */
+.m-menu {
+  background:
+    /* top-left: lit corner up to the streak, plus a wider faint spill */
+    radial-gradient(21% 12% at 0% 0%, rgba(0, 66, 145, 0.95) 0%, rgba(0, 56, 125, 0.8) 60%, rgba(0, 40, 95, 0.35) 92%, transparent 100%),
+    radial-gradient(48% 26% at 0% 0%, rgba(0, 45, 110, 0.4), transparent 100%),
+    /* bottom-right: glow sitting just above the streak, plus a spill up the right edge */
+    radial-gradient(34% 9% at 86% 89%, rgba(0, 95, 185, 0.55) 0%, rgba(0, 60, 130, 0.25) 60%, transparent 100%),
+    radial-gradient(45% 30% at 100% 86%, rgba(0, 60, 140, 0.32), transparent 100%),
+    linear-gradient(180deg, #010513 0%, #010615 45%, #01091d 100%);
+}
+.m-menu-body {
+  font-size: clamp(14px, min(6.2vw, 3.6vh), 30px);
+  font-size: clamp(14px, min(6.2vw, 3.6dvh), 30px);
+}
+.m-menu-streaks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(40, 160, 255, 0.95)) drop-shadow(0 0 16px rgba(0, 110, 230, 0.75));
+}
+.m-menu-streaks path {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.m-menu-list {
+  width: 12.4em;
+  max-width: 100%;
+}
+.m-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  height: 2.625em;
+  padding-left: 1.45em;
+  border-radius: 9999px;
+  color: #c6cedf;
+  font-weight: 450;
+  line-height: 1;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+/* The drawn icon fills ~75% of its box, so the box is larger than the icon should look,
+   and the negative margin keeps it taking up only 1.3em in the row. */
+.m-menu-ico {
+  width: 1.6em;
+  height: 1.6em;
+  margin: -0.15em;
+  stroke-width: 1.4;
+  color: #bdc6dc;
+}
+.m-menu-item:not(.is-active):hover,
+.m-menu-item:not(.is-active):active {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.m-menu-item:focus-visible,
+.m-menu-cta:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+/* The active link: glass pill lit from below, with a bright cyan bar in its left end */
+.m-menu-item.is-active {
+  height: 2.9em;
+  margin-block: 0.34em;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  background:
+    radial-gradient(70% 100% at 55% 120%, rgba(30, 130, 235, 0.4), transparent 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 45%),
+    linear-gradient(90deg, #00326e 0%, #012453 22%, #011834 55%, #021b39 100%);
+  box-shadow: -6px 0 16px -6px rgba(0, 254, 255, 0.75), 0 6px 18px -10px rgba(30, 179, 234, 0.5);
+}
+.m-menu-item.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.22em;
+  background: linear-gradient(90deg, #6ff5ff, #1fe2ff);
+  box-shadow: 0 0 10px 2px rgba(0, 254, 255, 0.55);
+  pointer-events: none;
+}
+/* 1px outline: bright cyan at the bottom-left, fading to dim blue at the top-right */
+.m-menu-item.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(to top right, #2fd0ff 0%, #1eb3ea 30%, rgba(14, 110, 190, 0.75) 65%, rgba(10, 80, 140, 0.45) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.m-menu-item.is-active .m-menu-ico {
+  color: #0ad4f5;
+  filter: drop-shadow(0 0 6px rgba(10, 212, 245, 0.45));
+}
+
+.m-menu-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  width: 11em;
+  max-width: 100%;
+  height: 2.7em;
+  margin: 1.66em auto 0;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #f3f5fa, #f4f7fb);
+  color: #05070d;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(37, 130, 235, 0.35), 0 6px 18px -6px rgba(56, 189, 248, 0.55);
+}
+/* Same trick as the icons: the arrow is drawn small inside its box */
+.m-menu-cta svg {
+  width: 1.9em;
+  height: 1.9em;
+  margin: -0.5em;
+  stroke-width: 1.4;
+}

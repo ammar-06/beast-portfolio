@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -102,6 +102,21 @@ const Navbar = () => {
     pillShown.current = false;
   };
 
+  // While the menu is open: stop the page behind it scrolling, and close on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
+
   const handleNavClick = (e: React.MouseEvent, item: NavItem) => {
     // "Home" on the home page: smooth-scroll to the top instead of re-navigating
     if (item.id === "home" && pathname === "/") {
@@ -177,6 +192,7 @@ const Navbar = () => {
         {/* 3. MOBILE HAMBURGER BUTTON (below lg) */}
         <button
           aria-label="Open Menu"
+          aria-expanded={isOpen}
           onClick={() => setIsOpen(true)}
           className="lg:hidden text-zinc-300 hover:text-white p-2 rounded-full"
         >
@@ -184,70 +200,96 @@ const Navbar = () => {
         </button>
       </motion.nav>
 
-      {/* --- MOBILE FULLSCREEN OVERLAY --- */}
+      {/* --- PHONE / TABLET MENU (below lg) ---
+          Styles: globals.css -> "MOBILE MENU". Everything there is sized in em from the
+          menu's font-size, so the whole menu scales as one on any screen. */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "tween", duration: 0.4, ease: "easeInOut" }}
-            className="fixed inset-0 z-[60] bg-black/90 backdrop-blur-2xl flex flex-col items-center justify-center border-l border-white/5"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="m-menu fixed inset-0 z-[60] overflow-hidden lg:hidden"
           >
-            {/* Ambient Glow */}
-            <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-transparent pointer-events-none"></div>
+            {/* Light streaks in the top-left and bottom-right corners (coordinates are % of the screen) */}
+            <svg className="m-menu-streaks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="mm-streak-tl" gradientUnits="userSpaceOnUse" x1="21" y1="-0.6" x2="-0.5" y2="12.6">
+                  <stop offset="0" stopColor="#2f9bff" stopOpacity="0.45" />
+                  <stop offset="0.45" stopColor="#38b2ff" stopOpacity="1" />
+                  <stop offset="1" stopColor="#1572d8" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="mm-streak-br" gradientUnits="userSpaceOnUse" x1="66" y1="100.6" x2="101" y2="86.8">
+                  <stop offset="0" stopColor="#1572d8" stopOpacity="0" />
+                  <stop offset="0.6" stopColor="#3cc4ff" stopOpacity="1" />
+                  <stop offset="1" stopColor="#2a9df4" stopOpacity="0.5" />
+                </linearGradient>
+              </defs>
+              <path d="M21 -0.6 Q10.5 5 -0.5 12.6" stroke="url(#mm-streak-tl)" />
+              <path d="M66 100.6 Q83.6 91.9 101 86.8" stroke="url(#mm-streak-br)" />
+            </svg>
 
-            {/* CLOSE BUTTON */}
+            {/* Scrolls only if the screen is too short (e.g. a phone held sideways) */}
+            <div className="absolute inset-0 overflow-y-auto overscroll-contain">
+              <div className="m-menu-body min-h-full flex items-center justify-center px-6 py-[4.25rem] landscape:py-5">
+                <div className="m-menu-list">
+                  <ul className="flex flex-col">
+                    {navItems.map((item, i) => {
+                      const isActive = activeId === item.id;
+                      return (
+                        <motion.li
+                          key={item.id}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.05 + i * 0.05, duration: 0.35, ease: "easeOut" }}
+                        >
+                          <Link
+                            href={item.link}
+                            onClick={(e) => {
+                              handleNavClick(e, item);
+                              setIsOpen(false);
+                            }}
+                            aria-current={isActive ? "true" : undefined}
+                            className={cn("m-menu-item", isActive && "is-active")}
+                          >
+                            <NavIcon name={item.id} className="m-menu-ico" />
+                            {item.name}
+                          </Link>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
+
+                  <motion.a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsOpen(false)}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05 + navItems.length * 0.05, duration: 0.35, ease: "easeOut" }}
+                    whileTap={{ scale: 0.97 }}
+                    className="m-menu-cta"
+                  >
+                    Let&rsquo;s Talk
+                    <ArrowUpRight />
+                  </motion.a>
+                </div>
+              </div>
+            </div>
+
+            {/* Close: same spot and size as the menu button it replaces */}
             <button
               aria-label="Close Menu"
               onClick={() => setIsOpen(false)}
-              className="absolute top-8 right-8 text-zinc-400 hover:text-white p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all"
+              className="absolute top-4 right-4 z-10 w-[42px] h-[42px] rounded-full flex items-center justify-center bg-[#070b18] border border-[#283144] text-white hover:border-[#3b4763] transition-colors"
             >
-              <X className="w-6 h-6" />
+              <X className="w-[23px] h-[23px]" strokeWidth={2} />
             </button>
-
-            {/* VERTICAL LINKS LOOP */}
-            <div className="flex flex-col items-center gap-4 w-full max-w-xs px-6 relative z-10">
-              {navItems.map((item, i) => (
-                <Link
-                  key={item.id}
-                  href={item.link}
-                  onClick={(e) => {
-                    handleNavClick(e, item);
-                    setIsOpen(false);
-                  }}
-                  className="w-full"
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + i * 0.1 }}
-                    className={cn(
-                      "w-full flex items-center justify-center gap-3 py-4 text-3xl font-bold hover:text-white hover:bg-white/5 rounded-2xl transition-all duration-300 border border-transparent hover:border-white/10",
-                      activeId === item.id ? "text-blue-400" : "text-zinc-400"
-                    )}
-                  >
-                    <NavIcon name={item.id} className="w-7 h-7" />
-                    {item.name}
-                  </motion.div>
-                </Link>
-              ))}
-
-              {/* Mobile CTA */}
-              <motion.a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-                className="mt-6 inline-flex items-center gap-2 px-10 py-4 rounded-full bg-white text-black text-xl font-bold"
-              >
-                Let&apos;s Talk
-                <ArrowUpRight className="w-5 h-5" />
-              </motion.a>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

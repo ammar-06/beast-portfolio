@@ -150,7 +150,7 @@ For a **new project**, pick an unused pair that follows the same pattern, e.g.
 ## 3. Typography
 
 - **Font:** Inter (`next/font/google`, `latin`), applied to `<body>` in `app/layout.tsx`.
-- **Mono:** `font-mono` is used **only** for the navbar links.
+- **Mono:** `font-mono` is used **only** for the desktop navbar links (the phone menu uses Inter).
 - **Weights:** `font-black` (900) for section headings · `font-extrabold` (800) for the hero name · `font-bold` (700) for card titles and buttons · `font-medium` (500) for nav, tags and labels.
 
 | Element | Classes |
@@ -368,6 +368,14 @@ Small and minimal, so it never sits on the face in the hero video. It hides when
   3. The icon turns blue and plays a small animation: the roof drops in, the body draws, the box lid pops, the cap tips and the tassel swings, the envelope opens.
 - CTA: a white pill, "Let's Talk ↗" (`pl-3.5 pr-3 py-1.5 text-[13px] font-bold`), with the same letter roll.
 - **Below lg (phones, tablets):** only a 42px round glass menu button at `top-4 right-4`. It opens the fullscreen menu, which lists every link, Projects included. Don't add anything else up there: on a phone the head fills the screen's width.
+- **Phone/tablet menu** (built from the menu mockup; CSS in `globals.css` under "MOBILE MENU"):
+  - Background `#010615` (deep navy, not black) with two blue light streaks, top-left and bottom-right, drawn as an SVG plus soft radial glows.
+  - A centred column of rows, left-aligned, each an icon then a label, in **Inter** (not mono). Inactive: weight 450, label `#c6cedf`, icon `#bdc6dc`.
+  - The active row is a glass pill, a gradient from `#00326e` to `#011834` lit from below. It has a bright cyan bar (`#1fe2ff`) inside its left end and a 1px outline running from cyan (bottom-left) to dim blue (top-right). Label white, weight 700; icon `#0ad4f5`.
+  - A white "Let’s Talk ↗" pill (`#f3f5fa`, text `#05070d`, soft blue glow) under the list.
+  - Close button: a 42px circle, `#070b18` with a `#283144` border, in the same spot as the menu button.
+  - Every size is in `em` of the label size, which is `clamp(14px, min(6.2vw, 3.6dvh), 30px)`. So it is ~24px on a typical phone, shrinks on small or sideways phones, and tops out at 30px on tablets. Change proportions there, not with fixed px.
+  - While open, the page behind can't scroll, and Escape closes it.
 - **Rule:** before making the navbar bigger, check it against the hero video on a 1280×585 and a 1514×730 screen. The top of the hair is ~7% down the video and spans ~41–61% of its width.
 - To add a link: add `{ id, name, link }` to `navItems` in `Navbar.tsx`, then add a matching icon to `NavIcons.tsx`.
 

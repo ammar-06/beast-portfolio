@@ -155,7 +155,7 @@ For a **new project**, pick an unused pair that follows the same pattern, e.g.
 
 | Element | Classes |
 |---|---|
-| Hero name (video view) | `text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-white leading-[1.1] tracking-tight drop-shadow-xl` |
+| Hero name (video view) | `hero-name text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-white leading-[1.1] tracking-tight drop-shadow-xl`. On landscape screens `.hero-name` (in `globals.css`) shrinks it so it ends before the face |
 | Hero name (scrolled view) | `text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold uppercase tracking-tighter leading-none` |
 | **Section heading (H2)** | `text-4xl md:text-5xl font-black text-white` |
 | Detail page title (H1) | `text-4xl md:text-6xl font-black text-white leading-tight` |
@@ -170,7 +170,7 @@ For a **new project**, pick an unused pair that follows the same pattern, e.g.
 | Form label | `text-xs font-medium text-zinc-400 uppercase tracking-wider ml-1` |
 | Meta / tiny | `text-xs text-zinc-500` · `text-[10px] text-zinc-500` |
 | Divider label | `text-[10px] uppercase tracking-widest font-bold text-zinc-600` |
-| Nav link | `font-mono text-[15px] font-medium text-zinc-300`; active section `text-blue-400` |
+| Nav link | `font-mono text-[13px] font-medium text-zinc-300`; active section `text-blue-400` |
 
 **Two-tone heading pattern:** use this for every section heading:
 ```tsx
@@ -272,9 +272,9 @@ text-zinc-300 border border-zinc-700 hover:text-white hover:border-zinc-500
 
 **Small navbar CTA:**
 ```
-bg-white text-black px-5 py-2 rounded-full text-xs font-bold transition-all shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]
+bg-white text-black pl-3.5 pr-3 py-1.5 rounded-full text-[13px] font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)] transition-shadow duration-300
 ```
-(wrapped in `motion.button` with `whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.9 }}`)
+(a `motion.a` with `whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}`)
 
 **Form submit (full width):**
 ```
@@ -357,16 +357,18 @@ absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px
 
 ### 6.8 Navbar
 
-A floating glass pill, top-right at first and centred after you scroll past the hero. It hides when you scroll down and comes back when you scroll up.
-- Container: `fixed top-6 border border-white/[0.1] rounded-full bg-black/50 backdrop-blur-md shadow-lg p-1.5`
-- Each link has an animated icon (`app/components/ui/NavIcons.tsx`) followed by its label. Link classes: `nav-item inline-flex items-center gap-1.5 px-3 py-2 rounded-full font-mono text-[15px] font-medium`
-- **Active section** (tracked while scrolling): `text-blue-400`. On `/projects/*` pages, "Projects" is active.
+Small and minimal, so it never sits on the face in the hero video. It hides when you scroll down and comes back when you scroll up.
+- **lg and up (1024px+):** a glass pill at the top right, centred once you scroll past the hero. Container: `fixed top-4 lg:right-6 border border-white/[0.1] rounded-full bg-black/50 backdrop-blur-md shadow-lg p-1`
+- Links: `nav-item inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full font-mono text-[13px] font-medium`. From **1440px** each label has an animated icon in front of it (`app/components/ui/NavIcons.tsx`, `w-[15px] h-[15px]`). Below 1440px the icons are hidden so the bar stays short enough to clear the head.
+- Bar items: Home, About, Services, Education, Contact. "Projects" has `inBar: false`, so it appears only in the phone/tablet menu (the hero's "View My Work" button also goes to it).
+- **Active section** (tracked while scrolling): `text-blue-400`.
 - **Hover** (the CSS is in `globals.css` under "NAVBAR HOVER ANIMATION"):
   1. A `blue-500/15` highlight pill glides to the hovered link.
   2. The label's letters roll up one after another (10ms stagger) to reveal a `blue-400` copy.
-  3. The icon turns blue and plays a small animation: the roof drops in, the body draws, the box lid pops, a page slides out of the folder, the cap tips and the tassel swings, the envelope opens.
-- CTA: a white pill, "Let's Talk ↗", with the same letter roll.
-- Below `lg` (1024px), only "Home" and a hamburger show, and the hamburger opens a fullscreen menu.
+  3. The icon turns blue and plays a small animation: the roof drops in, the body draws, the box lid pops, the cap tips and the tassel swings, the envelope opens.
+- CTA: a white pill, "Let's Talk ↗" (`pl-3.5 pr-3 py-1.5 text-[13px] font-bold`), with the same letter roll.
+- **Below lg (phones, tablets):** only a 42px round glass menu button at `top-4 right-4`. It opens the fullscreen menu, which lists every link, Projects included. Don't add anything else up there: on a phone the head fills the screen's width.
+- **Rule:** before making the navbar bigger, check it against the hero video on a 1280×585 and a 1514×730 screen. The top of the hair is ~7% down the video and spans ~41–61% of its width.
 - To add a link: add `{ id, name, link }` to `navItems` in `Navbar.tsx`, then add a matching icon to `NavIcons.tsx`.
 
 ### 6.9 Accent underline bar
@@ -392,7 +394,7 @@ All animation uses **Framer Motion**. The feel is smooth, quick and subtle. Noth
 | Button hover / tap | `whileHover={{ scale: 1.05 }}`, `whileTap={{ scale: 0.9 }}` |
 | Interactive blocks | `transition={{ type: "spring", stiffness: 300, damping: 20 }}` |
 | CSS hover timings | colours `duration-300` · button fill sweep `duration-500 ease-out` · glow blobs `duration-700` |
-| Navbar | hides on scroll down, shows on scroll up; centres itself after 50% of the viewport height; hover = gliding pill + letter roll + icon animation (section 6.8) |
+| Navbar | hides on scroll down, shows on scroll up; from lg up it centres itself after 50% of the viewport height; hover = gliding pill + letter roll + icon animation (section 6.8) |
 | Signature effects | Typewriter loop on the hero name · nav letter roll and animated icons · tilt on project cards · mouse spotlight on cards · grayscale → colour on certificate images · interactive particles (repulse on hover, push on click) |
 
 Shared easing constant that many files define:
@@ -416,7 +418,7 @@ const lightAnim = { duration: 0.5, ease: "easeOut" };
 
 ## 9. Imagery and media
 
-- **Hero video** (`/hero-video.mp4`): full-bleed under a `bg-black/20 md:bg-black/40` overlay. The round play/pause button sits **under the name** (not over the face): `w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/30 backdrop-blur-md border border-white/40`. Keep the centre of the video clear, because that's where the face is.
+- **Hero video** (`/hero-video.mp4`): full-bleed `object-cover object-top` (anchored to the top so wide screens crop the desk, not the hair) under a `bg-black/20 md:bg-black/40` overlay. The round play/pause button sits **under the name** (not over the face): `w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/30 backdrop-blur-md border border-white/40`. Upright screens put the name block at the bottom (under the beard); landscape screens centre it vertically beside the face. Keep the centre and the top middle of the video clear, because that's where the face and hair are.
 - **Founder video** (desktop only, `/hero-founder.mp4`): `brightness-75`, faded in from the left with `mask-image: linear-gradient(to right, transparent 0%, black 25%)`, and faded out at the bottom to `#0a0a0a`.
 - **Certificate images** are `grayscale` by default and turn to full colour plus `scale-105` on hover.
 - **Texture:** a 3% noise overlay sits on top of the particles.

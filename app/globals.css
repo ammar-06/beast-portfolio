@@ -228,3 +228,18 @@ img {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   HERO NAME: keep "Ammar Ahmad" off the face on landscape screens
+   ========================================================================== */
+/* The hero video is object-cover, so the face sits at ~40% of the video's width.
+   On wide screens that is 40% of the screen (first term); on squarer ones such as
+   landscape iPads the video is cropped at the sides and the face is nearer the
+   middle (second term). The name is ~3.6x its font-size wide and starts ~96px in,
+   so this is the largest size that still ends before the face. Capped at 7rem, the
+   size used on full-size laptops and monitors. Unlayered, so it beats md:text-8xl. */
+@media (min-width: 768px) and (orientation: landscape) {
+  .hero-name {
+    font-size: clamp(3rem, min(11.2vw - 34px, 14vw - 5vh - 34px), 7rem);
+  }
+}

@@ -125,7 +125,7 @@ const Hero = () => {
           <div className="relative w-full h-full overflow-hidden">
             <video
               ref={videoRef}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
               playsInline
               preload="auto"
               onEnded={handleVideoEnd}
@@ -138,8 +138,10 @@ const Hero = () => {
             <div className="absolute inset-0 bg-black/20 md:bg-black/40 pointer-events-none"></div>
 
             {/* Video overlay text */}
-            <div className="absolute bottom-12 md:bottom-auto md:top-1/2 md:-translate-y-1/2 left-6 md:left-16 lg:left-24 z-20 pointer-events-none">
-              <h1 className="text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-white leading-[1.1] mb-2 md:mb-4 drop-shadow-xl tracking-tight">
+            {/* Upright screens: at the bottom, under the beard. Landscape (md+): vertically centred
+                beside the face, with .hero-name sizing the name to the space left of the face. */}
+            <div className="absolute bottom-12 md:bottom-16 md:landscape:bottom-auto md:landscape:top-1/2 md:landscape:-translate-y-1/2 left-6 md:left-16 lg:left-24 z-20 pointer-events-none">
+              <h1 className="hero-name text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-white leading-[1.1] mb-2 md:mb-4 drop-shadow-xl tracking-tight">
                 Ammar <br /> Ahmad
               </h1>
               <p className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 text-lg md:text-3xl font-bold tracking-[0.1em] uppercase max-w-lg leading-relaxed drop-shadow-md">

@@ -7,14 +7,15 @@ import { cn } from "@/lib/utils";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NavIcon, type NavIconName } from "../ui/NavIcons";
 
-type NavItem = { id: NavIconName; name: string; link: string };
+// inBar: false = only in the mobile menu, not in the compact desktop bar
+type NavItem = { id: NavIconName; name: string; link: string; inBar?: boolean };
 
 // THIS IS THE LIST OF LINKS (id = which icon to show + which section it tracks)
 const navItems: NavItem[] = [
   { id: "home", name: "Home", link: "/" },
   { id: "about", name: "About", link: "/#about" },
   { id: "services", name: "Services", link: "/#services" },
-  { id: "projects", name: "Projects", link: "/#projects" },
+  { id: "projects", name: "Projects", link: "/#projects", inBar: false },
   { id: "education", name: "Education", link: "/#certifications" },
   { id: "contact", name: "Contact", link: "/#contact" },
 ];
@@ -117,18 +118,19 @@ const Navbar = () => {
         animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={cn(
-          "fixed top-6 z-50 transition-all duration-500",
-          isCentered
-            ? "inset-x-0 mx-auto w-[95%] lg:w-fit"
-            : "right-4 lg:right-8 w-auto",
+          // Below lg it is only a small round menu button in the corner (the head fills a
+          // phone's width, so anything wider would sit on the hair). From lg up: the full bar,
+          // which moves to the centre once the hero is scrolled past.
+          "fixed top-4 right-4 z-50 transition-all duration-500",
+          isCentered ? "lg:inset-x-0 lg:mx-auto lg:w-fit" : "lg:right-6",
           "border border-white/[0.1] rounded-full",
           "bg-black/50 backdrop-blur-md",
-          "shadow-lg p-1.5 flex items-center justify-between gap-1"
+          "shadow-lg p-0.5 lg:p-1 flex items-center justify-between gap-1"
         )}
       >
-        {/* 1. LINKS (Home always; the rest from lg up) */}
+        {/* 1. LINKS (lg and up) */}
         <div
-          className="relative flex items-center"
+          className="relative hidden lg:flex items-center"
           onPointerLeave={hidePill}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node)) hidePill();
@@ -136,7 +138,7 @@ const Navbar = () => {
         >
           <span ref={pillRef} className="nav-pill" aria-hidden="true" />
 
-          {navItems.map((item) => {
+          {navItems.filter((item) => item.inBar !== false).map((item) => {
             const isActive = activeId === item.id;
             return (
               <Link
@@ -147,12 +149,12 @@ const Navbar = () => {
                 onFocus={(e) => movePill(e.currentTarget)}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "nav-item items-center gap-1.5 px-3 py-2 rounded-full font-mono text-[15px] font-medium transition-colors duration-300",
-                  item.id === "home" ? "inline-flex" : "hidden lg:inline-flex",
+                  "nav-item inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full font-mono text-[13px] font-medium transition-colors duration-300",
                   isActive ? "text-blue-400" : "text-zinc-300"
                 )}
               >
-                <NavIcon name={item.id} />
+                {/* Icons from 1440px: below that the bar would be wide enough to reach the head */}
+                <NavIcon name={item.id} className="w-[15px] h-[15px] hidden min-[1440px]:block" />
                 <RollText text={item.name} />
               </Link>
             );
@@ -166,17 +168,17 @@ const Navbar = () => {
           rel="noopener noreferrer"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="nav-cta group hidden lg:inline-flex items-center gap-1 ml-1 bg-white text-black pl-4 pr-3.5 py-2 rounded-full text-sm font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)] transition-shadow duration-300"
+          className="nav-cta group hidden lg:inline-flex items-center gap-1 ml-1 bg-white text-black pl-3.5 pr-3 py-1.5 rounded-full text-[13px] font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)] transition-shadow duration-300"
         >
           <RollText text="Let's Talk" />
-          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </motion.a>
 
         {/* 3. MOBILE HAMBURGER BUTTON (below lg) */}
         <button
           aria-label="Open Menu"
           onClick={() => setIsOpen(true)}
-          className="lg:hidden text-zinc-300 hover:text-white p-2 mr-1"
+          className="lg:hidden text-zinc-300 hover:text-white p-2 rounded-full"
         >
           <Menu className="w-5 h-5" />
         </button>

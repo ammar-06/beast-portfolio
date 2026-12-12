@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from 'react';
-import { ArrowUpRight, Mail, Download, Linkedin, Play } from 'lucide-react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Mail, Download, Linkedin, Play, Pause } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 
 // Upwork Icon
@@ -59,6 +59,9 @@ const Hero = () => {
   const textScale = useTransform(scrollYProgress, [0.3, 1], [0.95, 1]);
   const photoX = useTransform(scrollYProgress, [0.3, 1], ["20%", "0%"]);
   const photoOpacity = useTransform(scrollYProgress, [0.3, 1], [0, 1]);
+  // The scrolled content is invisible at the top of the page; keep it from
+  // swallowing clicks meant for the video layer (e.g. the play button) until it shows.
+  const scrolledPointerEvents = useTransform(scrollYProgress, (v): "auto" | "none" => (v > 0.5 ? "auto" : "none"));
 
   const btnBaseClass = "relative group overflow-hidden flex items-center justify-center gap-2 px-8 h-14 rounded-full font-bold transition-all duration-300 w-full sm:w-auto";
 
@@ -134,20 +137,6 @@ const Hero = () => {
             {/* Dark overlay for contrast */}
             <div className="absolute inset-0 bg-black/20 md:bg-black/40 pointer-events-none"></div>
 
-            {/* Play Button Overlay */}
-            <AnimatePresence>
-              {!isPlaying && (
-                <button
-                  onClick={togglePlay}
-                  aria-label="Play video"
-                  title="Play video"
-                  className="absolute inset-0 m-auto w-24 h-24 md:w-32 md:h-32 bg-black/40 hover:bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center z-40 transition-all border border-white/20 group cursor-pointer"
-                >
-                  <Play className="w-10 h-10 md:w-12 md:h-12 text-white/90 ml-2 group-hover:scale-110 transition-transform" />
-                </button>
-              )}
-            </AnimatePresence>
-
             {/* Video overlay text */}
             <div className="absolute bottom-12 md:bottom-auto md:top-1/2 md:-translate-y-1/2 left-6 md:left-16 lg:left-24 z-20 pointer-events-none">
               <h1 className="text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-white leading-[1.1] mb-2 md:mb-4 drop-shadow-xl tracking-tight">
@@ -156,6 +145,20 @@ const Hero = () => {
               <p className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 text-lg md:text-3xl font-bold tracking-[0.1em] uppercase max-w-lg leading-relaxed drop-shadow-md">
                 Ai Engineer
               </p>
+
+              {/* Play / Pause button: sits under the name so the face stays clear */}
+              <button
+                onClick={togglePlay}
+                aria-label={isPlaying ? "Pause video" : "Play video"}
+                title={isPlaying ? "Pause video" : "Play video"}
+                className="pointer-events-auto mt-6 md:mt-8 w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/40 hover:border-white/70 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition-all duration-300 group cursor-pointer"
+              >
+                {isPlaying ? (
+                  <Pause className="w-7 h-7 md:w-8 md:h-8 text-white/90" />
+                ) : (
+                  <Play className="w-7 h-7 md:w-8 md:h-8 text-white/90 ml-1 group-hover:scale-110 transition-transform duration-300" />
+                )}
+              </button>
             </div>
           </div>
         </motion.div>
@@ -192,7 +195,7 @@ const Hero = () => {
             className={isMobile ? "relative z-20 w-full h-full flex flex-col justify-center" : "relative z-20 w-full h-full flex flex-col justify-center pl-6 md:pl-16 lg:pl-20 pr-6"}
             style={isMobile ? { x: 0, scale: 1 } : { x: textX, scale: textScale }}
           >
-            <div className="max-w-4xl pointer-events-auto">
+            <motion.div className="max-w-4xl" style={{ pointerEvents: isMobile ? "auto" : scrolledPointerEvents }}>
                 {/* --- NAME & TYPING EFFECT --- */}
                 <div className="relative group w-fit mb-4 min-h-[90px] md:min-h-[120px]">
                     <h1 className="font-extrabold leading-none tracking-tighter uppercase whitespace-nowrap cursor-default flex flex-wrap text-4xl sm:text-6xl lg:text-7xl xl:text-8xl">
@@ -263,7 +266,7 @@ const Hero = () => {
                       </div>
                   </div>
                 </div>
-            </div>
+            </motion.div>
           </motion.div>
         </motion.div>
 

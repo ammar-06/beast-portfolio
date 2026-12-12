@@ -1,41 +1,113 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react"; 
-import { ScrambleText } from "../ui/ScrambleText";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { NavIcon, type NavIconName } from "../ui/NavIcons";
+
+type NavItem = { id: NavIconName; name: string; link: string };
+
+// THIS IS THE LIST OF LINKS (id = which icon to show + which section it tracks)
+const navItems: NavItem[] = [
+  { id: "home", name: "Home", link: "/" },
+  { id: "about", name: "About", link: "/#about" },
+  { id: "services", name: "Services", link: "/#services" },
+  { id: "projects", name: "Projects", link: "/#projects" },
+  { id: "education", name: "Education", link: "/#certifications" },
+  { id: "contact", name: "Contact", link: "/#contact" },
+];
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/ammar-ahmad2408/";
+
+// Returns the section currently under the top ~35% of the screen ("home" while in the hero)
+const getActiveSection = (): NavIconName => {
+  const { innerHeight, scrollY } = window;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return "contact";
+
+  const marker = innerHeight * 0.35;
+  let current: NavIconName = "home";
+  for (const item of navItems) {
+    const sectionId = item.link.split("#")[1];
+    if (!sectionId) continue;
+    const el = document.getElementById(sectionId);
+    if (el && el.getBoundingClientRect().top <= marker) current = item.id;
+  }
+  return current;
+};
+
+// Letters roll up one after another on hover, revealing a blue copy (see .nav-roll in globals.css)
+const RollText = ({ text }: { text: string }) => (
+  <>
+    <span className="sr-only">{text}</span>
+    <span className="nav-roll" aria-hidden="true">
+      {text.split("").map((char, i) => (
+        <span key={i} className="nav-roll-l" style={{ "--i": i } as React.CSSProperties}>
+          {char}
+        </span>
+      ))}
+    </span>
+  </>
+);
 
 const Navbar = () => {
+  const pathname = usePathname();
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(true);
-  const [isOpen, setIsOpen] = useState(false); 
+  const [isOpen, setIsOpen] = useState(false);
   const [isCentered, setIsCentered] = useState(false);
+  const [activeSection, setActiveSection] = useState<NavIconName>("home");
 
-  // THIS IS THE LIST OF LINKS
-  const navItems = [
-    { name: "About", link: "/#about" },
-    { name: "Services", link: "/#services" },
-    { name: "Projects", link: "/#projects" },
-    { name: "Education", link: "/#certifications" },
-    { name: "Contact", link: "/#contact" },
-  ];
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const pillShown = useRef(false);
+
+  // Home page: highlight the section in view. Project pages: highlight "Projects".
+  const activeId: NavIconName | null =
+    pathname === "/" ? activeSection : pathname.startsWith("/projects") ? "projects" : null;
 
   useMotionValueEvent(scrollY, "change", (current) => {
-    if (typeof current === "number") {
-      const direction = current - scrollY.getPrevious()!;
-      
-      // Determine if navbar should be centered (after scrolling past the hero video)
-      const threshold = typeof window !== 'undefined' ? window.innerHeight * 0.5 : 400;
-      setIsCentered(current > threshold);
+    const direction = current - (scrollY.getPrevious() ?? 0);
 
-      if (current < 50) {
-        setVisible(true);
-      } else {
-        setVisible(direction < 0);
-      }
-    }
+    // Centre the navbar once we've scrolled past the hero video
+    setIsCentered(current > window.innerHeight * 0.5);
+    // Hide on scroll down, show on scroll up (always shown near the top)
+    setVisible(current < 50 || direction < 0);
+
+    if (pathname === "/") setActiveSection(getActiveSection());
   });
+
+  // --- SLIDING HIGHLIGHT PILL ---
+  // On first hover it appears in place; after that it glides from link to link.
+  const movePill = (target: HTMLElement) => {
+    const pill = pillRef.current;
+    if (!pill) return;
+    const firstShow = !pillShown.current;
+
+    if (firstShow) pill.style.transition = "opacity 0.2s ease";
+    pill.style.width = `${target.offsetWidth}px`;
+    pill.style.transform = `translateX(${target.offsetLeft}px)`;
+    pill.style.opacity = "1";
+
+    if (firstShow) {
+      void pill.offsetWidth; // apply the jump instantly before re-enabling the glide
+      pill.style.transition = "";
+      pillShown.current = true;
+    }
+  };
+
+  const hidePill = () => {
+    if (pillRef.current) pillRef.current.style.opacity = "0";
+    pillShown.current = false;
+  };
+
+  const handleNavClick = (e: React.MouseEvent, item: NavItem) => {
+    // "Home" on the home page: smooth-scroll to the top instead of re-navigating
+    if (item.id === "home" && pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <>
@@ -46,54 +118,65 @@ const Navbar = () => {
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={cn(
           "fixed top-6 z-50 transition-all duration-500",
-          isCentered 
-            ? "inset-x-0 mx-auto w-[95%] md:w-fit" 
-            : "right-4 md:right-10 w-auto",
+          isCentered
+            ? "inset-x-0 mx-auto w-[95%] lg:w-fit"
+            : "right-4 lg:right-8 w-auto",
           "border border-white/[0.1] rounded-full",
           "bg-black/50 backdrop-blur-md",
-          "shadow-lg px-6 py-3 flex items-center justify-between md:gap-6"
+          "shadow-lg p-1.5 flex items-center justify-between gap-1"
         )}
       >
-        {/* 1. LOGO / HOME */}
-        <Link href="/" className="flex items-center justify-center p-1">
-          {/* UPDATED: Changed text-sm to text-base */}
-          <ScrambleText 
-            text="Home" 
-            className="text-zinc-400 font-medium text-base hover:text-white transition-colors cursor-pointer" 
-          />
-        </Link>
+        {/* 1. LINKS (Home always; the rest from lg up) */}
+        <div
+          className="relative flex items-center"
+          onPointerLeave={hidePill}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) hidePill();
+          }}
+        >
+          <span ref={pillRef} className="nav-pill" aria-hidden="true" />
 
-        {/* 2. DESKTOP LINKS */}
-        {/* UPDATED: Changed text-sm to text-base */}
-        <div className="hidden md:flex items-center gap-6 text-base font-medium text-zinc-400">
-          {navItems.map((item) => (
-            <Link key={item.name} href={item.link}>
-              <ScrambleText 
-                text={item.name} 
-                className="hover:text-white transition-colors py-1"
-              />
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={item.link}
+                onClick={(e) => handleNavClick(e, item)}
+                onPointerEnter={(e) => movePill(e.currentTarget)}
+                onFocus={(e) => movePill(e.currentTarget)}
+                aria-current={isActive ? "true" : undefined}
+                className={cn(
+                  "nav-item items-center gap-1.5 px-3 py-2 rounded-full font-mono text-[15px] font-medium transition-colors duration-300",
+                  item.id === "home" ? "inline-flex" : "hidden lg:inline-flex",
+                  isActive ? "text-blue-400" : "text-zinc-300"
+                )}
+              >
+                <NavIcon name={item.id} />
+                <RollText text={item.name} />
+              </Link>
+            );
+          })}
         </div>
 
-        {/* 3. DESKTOP BUTTON (Hidden on Mobile) */}
-        <div className="hidden md:flex items-center">
-          <Link href="https://www.linkedin.com/in/ammar-ahmad2408/" target="_blank">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.9 }}
-              className="bg-white text-black px-5 py-2 rounded-full text-xs font-bold transition-all shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]"
-            >
-              Let's Talk
-            </motion.button>
-          </Link>
-        </div>
+        {/* 2. DESKTOP CTA */}
+        <motion.a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="nav-cta group hidden lg:inline-flex items-center gap-1 ml-1 bg-white text-black pl-4 pr-3.5 py-2 rounded-full text-sm font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)] transition-shadow duration-300"
+        >
+          <RollText text="Let's Talk" />
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </motion.a>
 
-        {/* 4. MOBILE HAMBURGER BUTTON (Visible ONLY on Mobile) */}
-        <button 
+        {/* 3. MOBILE HAMBURGER BUTTON (below lg) */}
+        <button
           aria-label="Open Menu"
-          onClick={() => setIsOpen(true)} 
-          className="md:hidden text-zinc-300 hover:text-white p-1"
+          onClick={() => setIsOpen(true)}
+          className="lg:hidden text-zinc-300 hover:text-white p-2 mr-1"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -123,30 +206,45 @@ const Navbar = () => {
 
             {/* VERTICAL LINKS LOOP */}
             <div className="flex flex-col items-center gap-4 w-full max-w-xs px-6 relative z-10">
-            {navItems.map((item, i) => (
-              <Link key={item.name} href={item.link} onClick={() => setIsOpen(false)} className="w-full">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.1 }}
-                  className="w-full text-center py-4 text-3xl font-bold text-zinc-400 hover:text-white hover:bg-white/5 rounded-2xl transition-all duration-300 border border-transparent hover:border-white/10"
+              {navItems.map((item, i) => (
+                <Link
+                  key={item.id}
+                  href={item.link}
+                  onClick={(e) => {
+                    handleNavClick(e, item);
+                    setIsOpen(false);
+                  }}
+                  className="w-full"
                 >
-                  {item.name}
-                </motion.div>
-              </Link>
-            ))}
-
-              {/* Mobile CTA */}
-              <Link href="https://www.linkedin.com/in/ammar-ahmad2408/" target="_blank" onClick={() => setIsOpen(false)}>
-                  <motion.button
+                  <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 }}
-                    className="mt-6 px-10 py-4 rounded-full bg-white text-black text-xl font-bold"
+                    transition={{ delay: 0.1 + i * 0.1 }}
+                    className={cn(
+                      "w-full flex items-center justify-center gap-3 py-4 text-3xl font-bold hover:text-white hover:bg-white/5 rounded-2xl transition-all duration-300 border border-transparent hover:border-white/10",
+                      activeId === item.id ? "text-blue-400" : "text-zinc-400"
+                    )}
                   >
-                    Let's Talk
-                  </motion.button>
-              </Link>
+                    <NavIcon name={item.id} className="w-7 h-7" />
+                    {item.name}
+                  </motion.div>
+                </Link>
+              ))}
+
+              {/* Mobile CTA */}
+              <motion.a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+                className="mt-6 inline-flex items-center gap-2 px-10 py-4 rounded-full bg-white text-black text-xl font-bold"
+              >
+                Let&apos;s Talk
+                <ArrowUpRight className="w-5 h-5" />
+              </motion.a>
             </div>
           </motion.div>
         )}

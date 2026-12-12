@@ -54,8 +54,7 @@ export const Contact = () => {
 
   return (
     <section id="contact" className="relative w-full py-16 md:py-24 px-6 md:px-12 overflow-hidden bg-transparent">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent"></div>
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-px bg-border"></div>
 
       <div className="relative z-10 max-w-lg mx-auto">
         <div className="text-center mb-10">
@@ -63,9 +62,9 @@ export const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium uppercase tracking-wider mb-6"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border text-text-muted text-xs font-medium uppercase tracking-wider mb-6"
             >
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-text animate-pulse"></span>
                 Available for new projects
             </motion.div>
             <motion.h2 
@@ -73,9 +72,9 @@ export const Contact = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="text-4xl md:text-5xl font-black text-white tracking-tight"
+                className="text-4xl md:text-5xl font-black text-text tracking-tight"
             >
-                Let's Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">Together</span>
+                Let's Work Together
             </motion.h2>
         </div>
 
@@ -84,7 +83,7 @@ export const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="bg-[#111111]/60 backdrop-blur-md border border-zinc-800 rounded-3xl p-8 shadow-2xl relative overflow-hidden group hover:border-zinc-700 transition-colors duration-500"
+            className="bg-surface border border-border rounded-3xl p-8 relative overflow-hidden group hover:border-border-strong transition-colors duration-500"
         >
             {isSuccess ? (
               <motion.div 
@@ -92,16 +91,16 @@ export const Contact = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex flex-col items-center justify-center py-10 text-center"
               >
-                <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mb-6 ring-1 ring-green-500/20">
-                  <CheckCircle className="w-10 h-10 text-green-500" />
+                <div className="w-20 h-20 bg-surface-2 rounded-full flex items-center justify-center mb-6 ring-1 ring-border">
+                  <CheckCircle className="w-10 h-10 text-text" />
                 </div>
-                <h3 className="text-3xl font-bold text-white mb-2">Message Sent!</h3>
-                <p className="text-zinc-400 max-w-xs mx-auto mb-8">
+                <h3 className="text-3xl font-bold text-text mb-2">Message Sent!</h3>
+                <p className="text-text-muted max-w-xs mx-auto mb-8">
                   Thanks for reaching out. I will review your message and get back to you shortly.
                 </p>
                 <button 
                   onClick={() => setIsSuccess(false)}
-                  className="flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-800 text-white font-medium hover:bg-zinc-700 transition-colors border border-zinc-700 hover:border-zinc-600"
+                  className="flex items-center gap-2 px-6 py-3 rounded-full bg-transparent text-text font-medium hover:bg-surface-2 transition-colors border border-border-strong"
                 >
                   <RefreshCcw className="w-4 h-4" />
                   Send another message
@@ -110,9 +109,9 @@ export const Contact = () => {
             ) : (
               <form className="space-y-5" onSubmit={handleFormSubmit}>
                   <div className="space-y-2">
-                      <label className="text-xs font-medium text-zinc-400 ml-1 uppercase tracking-wider">Full Name</label>
+                      <label className="text-xs font-medium text-text-muted ml-1 uppercase tracking-wider">Full Name</label>
                       <div className="relative group/input">
-                          <User className="absolute left-4 top-3.5 w-5 h-5 text-zinc-500 group-focus-within/input:text-blue-500 transition-colors" />
+                          <User className="absolute left-4 top-3.5 w-5 h-5 text-text-muted group-focus-within/input:text-accent transition-colors" />
                           <input 
                               type="text" 
                               name="name"
@@ -120,15 +119,15 @@ export const Contact = () => {
                               value={formData.name}
                               onChange={handleChange}
                               required
-                              className="w-full bg-zinc-900/50 border border-zinc-800 text-white rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 hover:border-zinc-600 hover:bg-zinc-900 transition-all duration-300"
+                              className="w-full bg-surface-2 border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300"
                           />
                       </div>
                   </div>
 
                   <div className="space-y-2">
-                      <label className="text-xs font-medium text-zinc-400 ml-1 uppercase tracking-wider">Email Address</label>
+                      <label className="text-xs font-medium text-text-muted ml-1 uppercase tracking-wider">Email Address</label>
                       <div className="relative group/input">
-                          <AtSign className="absolute left-4 top-3.5 w-5 h-5 text-zinc-500 group-focus-within/input:text-blue-500 transition-colors" />
+                          <AtSign className="absolute left-4 top-3.5 w-5 h-5 text-text-muted group-focus-within/input:text-accent transition-colors" />
                           <input 
                               type="email" 
                               name="email"
@@ -136,15 +135,15 @@ export const Contact = () => {
                               value={formData.email}
                               onChange={handleChange}
                               required
-                              className="w-full bg-zinc-900/50 border border-zinc-800 text-white rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 hover:border-zinc-600 hover:bg-zinc-900 transition-all duration-300"
+                              className="w-full bg-surface-2 border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300"
                           />
                       </div>
                   </div>
 
                   <div className="space-y-2">
-                      <label className="text-xs font-medium text-zinc-400 ml-1 uppercase tracking-wider">How can I help you?</label>
+                      <label className="text-xs font-medium text-text-muted ml-1 uppercase tracking-wider">How can I help you?</label>
                       <div className="relative group/input">
-                          <MessageSquare className="absolute left-4 top-3.5 w-5 h-5 text-zinc-500 group-focus-within/input:text-blue-500 transition-colors" />
+                          <MessageSquare className="absolute left-4 top-3.5 w-5 h-5 text-text-muted group-focus-within/input:text-accent transition-colors" />
                           <textarea 
                               name="message"
                               value={formData.message}
@@ -152,7 +151,7 @@ export const Contact = () => {
                               rows={4}
                               required
                               placeholder="Tell me about your project..."
-                              className="w-full bg-zinc-900/50 border border-zinc-800 text-white rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 hover:border-zinc-600 hover:bg-zinc-900 transition-all duration-300 placeholder:text-zinc-600 resize-none"
+                              className="w-full bg-surface-2 border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300 resize-none"
                           />
                       </div>
                   </div>
@@ -161,7 +160,7 @@ export const Contact = () => {
                       <button 
                           type="submit"
                           disabled={isSubmitting}
-                          className="w-full flex items-center justify-center gap-2 bg-white text-black px-8 py-4 rounded-xl font-bold text-lg hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] active:scale-[0.98] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="w-full flex items-center justify-center gap-2 bg-accent text-on-accent px-8 py-4 rounded-xl font-bold text-lg hover:bg-accent-hover hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent disabled:hover:scale-100"
                       >
                           {isSubmitting ? (
                             <>
@@ -180,49 +179,49 @@ export const Contact = () => {
             )}
 
             <div className="relative my-8 text-center">
-                <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-zinc-800"></div></div>
-                <div className="relative flex justify-center text-[10px] uppercase tracking-widest font-bold"><span className="bg-[#050505] px-4 text-zinc-600">Or connect via social</span></div>
+                <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-border"></div></div>
+                <div className="relative flex justify-center text-[10px] uppercase tracking-widest font-bold"><span className="bg-surface px-4 text-text-muted">Or connect via social</span></div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a 
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=ammarofficial321@gmail.com"
                     target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-white border border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-500 transition-all duration-300 group text-sm"
+                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-text border border-border-strong bg-transparent hover:bg-surface-2 transition-all duration-300 group text-sm"
                 >
-                    <Mail className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
+                    <Mail className="w-4 h-4 text-text-muted group-hover:text-text transition-colors" />
                     Shoot me an Email
                 </a>
                 <a 
                     href="https://www.linkedin.com/in/ammar-ahmad2408/" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-white border border-zinc-700 bg-zinc-900/50 hover:bg-blue-500/10 hover:border-blue-500/50 hover:text-blue-400 transition-all duration-300 group text-sm"
+                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-text border border-border-strong bg-transparent hover:bg-surface-2 transition-all duration-300 group text-sm"
                 >
-                    <Linkedin className="w-4 h-4 text-zinc-400 group-hover:text-blue-400 transition-colors" />
+                    <Linkedin className="w-4 h-4 text-text-muted group-hover:text-text transition-colors" />
                     DM on LinkedIn
                 </a>
             </div>
         </motion.div>
 
         {/* --- 2. UPDATED FOOTER --- */}
-        <div className="mt-20 pt-8 border-t border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-zinc-500">
+        <div className="mt-20 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-text-muted">
             <p>© {new Date().getFullYear()} Ammar Ahmad. All rights reserved.</p>
             
             <div className="flex items-center gap-6">
                 
                 {/* UPWORK (Replaced GitHub) */}
-                <a href="https://www.upwork.com/freelancers/~0196c931ce0a2a9851" target="_blank" rel="noopener noreferrer" className="hover:text-[#14a800] transition-colors" aria-label="Upwork">
+                <a href="https://www.upwork.com/freelancers/~0196c931ce0a2a9851" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" aria-label="Upwork">
                     <UpworkIcon className="w-6 h-6" />
                 </a>
 
                 {/* LINKEDIN */}
-                <a href="https://www.linkedin.com/in/ammar-ahmad2408/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/ammar-ahmad2408/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" aria-label="LinkedIn">
                     <Linkedin className="w-5 h-5" />
                 </a>
 
                 {/* EMAIL (Fixed Link) */}
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ammarofficial321@gmail.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Email">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ammarofficial321@gmail.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" aria-label="Email">
                     <Mail className="w-5 h-5" />
                 </a>
 

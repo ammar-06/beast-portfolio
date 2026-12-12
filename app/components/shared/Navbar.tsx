@@ -38,7 +38,7 @@ const getActiveSection = (): NavIconName => {
   return current;
 };
 
-// Letters roll up one after another on hover, revealing a blue copy (see .nav-roll in globals.css)
+// Letters roll up one after another on hover, revealing a lime copy (see .nav-roll in globals.css)
 const RollText = ({ text }: { text: string }) => (
   <>
     <span className="sr-only">{text}</span>
@@ -138,9 +138,9 @@ const Navbar = () => {
           // which moves to the centre once the hero is scrolled past.
           "fixed top-4 right-4 z-50 transition-all duration-500",
           isCentered ? "lg:inset-x-0 lg:mx-auto lg:w-fit" : "lg:right-6",
-          "border border-white/[0.1] rounded-full",
-          "bg-black/50 backdrop-blur-md",
-          "shadow-lg p-0.5 lg:p-1 flex items-center justify-between gap-1"
+          "border border-border rounded-full",
+          "bg-surface/85 backdrop-blur-md",
+          "p-0.5 lg:p-1 flex items-center justify-between gap-1"
         )}
       >
         {/* 1. LINKS (lg and up) */}
@@ -165,7 +165,7 @@ const Navbar = () => {
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
                   "nav-item inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full font-mono text-[13px] font-medium transition-colors duration-300",
-                  isActive ? "text-blue-400" : "text-zinc-300"
+                  isActive ? "text-accent" : "text-text"
                 )}
               >
                 {/* Icons from 1440px: below that the bar would be wide enough to reach the head */}
@@ -183,7 +183,7 @@ const Navbar = () => {
           rel="noopener noreferrer"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="nav-cta group hidden lg:inline-flex items-center gap-1 ml-1 bg-white text-black pl-3.5 pr-3 py-1.5 rounded-full text-[13px] font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)] transition-shadow duration-300"
+          className="nav-cta group hidden lg:inline-flex items-center gap-1 ml-1 bg-accent text-on-accent hover:bg-accent-hover pl-3.5 pr-3 py-1.5 rounded-full text-[13px] font-bold transition-colors duration-300"
         >
           <RollText text="Let's Talk" />
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -194,7 +194,7 @@ const Navbar = () => {
           aria-label="Open Menu"
           aria-expanded={isOpen}
           onClick={() => setIsOpen(true)}
-          className="lg:hidden text-zinc-300 hover:text-white p-2 rounded-full"
+          className="lg:hidden text-text hover:bg-surface-2 p-2 rounded-full transition-colors"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -215,24 +215,6 @@ const Navbar = () => {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="m-menu fixed inset-0 z-[60] overflow-hidden lg:hidden"
           >
-            {/* Light streaks in the top-left and bottom-right corners (coordinates are % of the screen) */}
-            <svg className="m-menu-streaks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="mm-streak-tl" gradientUnits="userSpaceOnUse" x1="21" y1="-0.6" x2="-0.5" y2="12.6">
-                  <stop offset="0" stopColor="#2f9bff" stopOpacity="0.45" />
-                  <stop offset="0.45" stopColor="#38b2ff" stopOpacity="1" />
-                  <stop offset="1" stopColor="#1572d8" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="mm-streak-br" gradientUnits="userSpaceOnUse" x1="66" y1="100.6" x2="101" y2="86.8">
-                  <stop offset="0" stopColor="#1572d8" stopOpacity="0" />
-                  <stop offset="0.6" stopColor="#3cc4ff" stopOpacity="1" />
-                  <stop offset="1" stopColor="#2a9df4" stopOpacity="0.5" />
-                </linearGradient>
-              </defs>
-              <path d="M21 -0.6 Q10.5 5 -0.5 12.6" stroke="url(#mm-streak-tl)" />
-              <path d="M66 100.6 Q83.6 91.9 101 86.8" stroke="url(#mm-streak-br)" />
-            </svg>
-
             {/* Scrolls only if the screen is too short (e.g. a phone held sideways) */}
             <div className="absolute inset-0 overflow-y-auto overscroll-contain">
               <div className="m-menu-body min-h-full flex items-center justify-center px-6 py-[4.25rem] landscape:py-5">
@@ -286,7 +268,7 @@ const Navbar = () => {
             <button
               aria-label="Close Menu"
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 z-10 w-[42px] h-[42px] rounded-full flex items-center justify-center bg-[#070b18] border border-[#283144] text-white hover:border-[#3b4763] transition-colors"
+              className="absolute top-4 right-4 z-10 w-[42px] h-[42px] rounded-full flex items-center justify-center bg-surface border border-border-strong text-text hover:bg-surface-2 transition-colors"
             >
               <X className="w-[23px] h-[23px]" strokeWidth={2} />
             </button>

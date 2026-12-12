@@ -8,6 +8,11 @@ export const size = {
 export const contentType = 'image/png'
  
 // Image generation
+// Favicon colours. This image is drawn at build time and can't read CSS variables,
+// so these copy --bg and --accent from globals.css: keep them in sync.
+const BG = '#0C1210'
+const ACCENT = '#C6F432'
+
 export default function Icon() {
   return new ImageResponse(
     (
@@ -15,13 +20,13 @@ export default function Icon() {
       <div
         style={{
           fontSize: 20,
-          background: 'black',
+          background: BG,
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'white',
+          color: ACCENT,
           borderRadius: '5px', // Optional: rounded corners
           fontWeight: 900,     // Extra Bold
           fontFamily: 'sans-serif',

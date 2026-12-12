@@ -3,9 +3,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   COLOUR PALETTE: the single source of truth for every colour on the site.
+   Change colours here only. The site is dark-only.
+   Lime (--accent) is the only bright colour, and is used only for: primary
+   CTA buttons, link hover, the active nav item, focus rings, and the one
+   highlighted hero word ("AI ENGINEER"). Never large areas, never body text.
+   ========================================================================== */
+:root {
+  --bg: #0C1210;            /* page background, deep forest ink */
+  --surface: #141C18;       /* cards, navbar, raised sections */
+  --surface-2: #1B2520;     /* hover state for cards, inputs */
+  --border: rgba(241, 244, 238, 0.08);         /* card and section dividers */
+  --border-strong: rgba(241, 244, 238, 0.42);  /* outlines of buttons and inputs (3.8:1, WCAG non-text contrast) */
+  --text: #F1F4EE;          /* primary text, off-white, never pure #FFF */
+  --text-muted: #9AA79E;    /* secondary text, captions, metadata */
+  --accent: #C6F432;        /* lime, the ONLY bright colour on the site */
+  --accent-hover: #B2DE1F;
+  --on-accent: #0C1210;     /* text/icons placed on lime */
+  --orb-light: #3B4A40;     /* rim light for decorative 3D orbs */
+}
+
+/* The same tokens as Tailwind colours, e.g. bg-bg, bg-surface, hover:bg-surface-2,
+   border-border, border-border-strong, text-text, text-text-muted, bg-accent,
+   hover:bg-accent-hover, text-on-accent, text-accent. Opacity works too: bg-bg/40. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-orb-light: var(--orb-light);
+}
+
 /* --- GLOBAL SETTINGS --- */
 html {
   scroll-behavior: smooth; /* Enables smooth scrolling for anchor links */
+  color-scheme: dark;
+  background-color: var(--bg);
 }
 
 /* Optional: Makes the scrollbar look dark and premium */
@@ -13,14 +53,14 @@ html {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--surface-2);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--orb-light);
 }
 
 /* --- PERFORMANCE OPTIMIZATIONS --- */
@@ -64,6 +104,16 @@ img {
   user-drag: none;
 }
 
+/* 4. Focus and selection: one lime focus ring everywhere (keyboard focus only) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 /* --- NAVBAR HOVER ANIMATION (style inspired by ziriumai.com) --- */
 
 /* 1. Highlight pill that glides between links (positioned by Navbar.tsx) */
@@ -75,7 +125,7 @@ img {
   width: 0;
   z-index: 0;
   border-radius: 9999px;
-  background: rgba(59, 130, 246, 0.15); /* blue-500 @ 15% */
+  background: var(--surface-2);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -90,11 +140,11 @@ img {
 }
 .nav-item:focus-visible,
 .nav-cta:focus-visible {
-  outline: 2px solid #60a5fa;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* 2. Letter roll: each letter slides up (staggered) to reveal a blue copy below it */
+/* 2. Letter roll: each letter slides up (staggered) to reveal a lime copy below it */
 .nav-roll {
   display: inline-flex;
   overflow: hidden;
@@ -104,7 +154,7 @@ img {
 .nav-roll-l {
   display: inline-block;
   white-space: pre;
-  text-shadow: 0 1.2em 0 #60a5fa; /* blue-400 */
+  text-shadow: 0 1.2em 0 var(--accent);
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--i) * 10ms);
 }
@@ -129,7 +179,7 @@ img {
 }
 .nav-item:hover .nav-ico,
 .nav-item:focus-visible .nav-ico {
-  color: #60a5fa;
+  color: var(--accent);
 }
 
 /* Home: roof drops in, door swings open */
@@ -246,38 +296,17 @@ img {
 
 /* ==========================================================================
    MOBILE MENU (phones and tablets, below lg)
-   Dark navy, blue light streaks in two corners, a glowing pill on the active
-   link, white "Let's Talk" pill. Colours are measured from the menu mockup.
-   Sizes are in em of .m-menu-body's font-size (the label size): about 24px on
-   a phone, smaller on narrow or short screens, 30px max on tablets.
+   Layout from the menu mockup; colours from the palette. The active link is a
+   --surface pill with a lime bar in its left end, and "Let's Talk" is the lime
+   primary button. Sizes are in em of .m-menu-body's font-size (the label size):
+   about 24px on a phone, smaller on narrow or short screens, 30px max on tablets.
    ========================================================================== */
 .m-menu {
-  background:
-    /* top-left: lit corner up to the streak, plus a wider faint spill */
-    radial-gradient(21% 12% at 0% 0%, rgba(0, 66, 145, 0.95) 0%, rgba(0, 56, 125, 0.8) 60%, rgba(0, 40, 95, 0.35) 92%, transparent 100%),
-    radial-gradient(48% 26% at 0% 0%, rgba(0, 45, 110, 0.4), transparent 100%),
-    /* bottom-right: glow sitting just above the streak, plus a spill up the right edge */
-    radial-gradient(34% 9% at 86% 89%, rgba(0, 95, 185, 0.55) 0%, rgba(0, 60, 130, 0.25) 60%, transparent 100%),
-    radial-gradient(45% 30% at 100% 86%, rgba(0, 60, 140, 0.32), transparent 100%),
-    linear-gradient(180deg, #010513 0%, #010615 45%, #01091d 100%);
+  background: var(--bg);
 }
 .m-menu-body {
   font-size: clamp(14px, min(6.2vw, 3.6vh), 30px);
   font-size: clamp(14px, min(6.2vw, 3.6dvh), 30px);
-}
-.m-menu-streaks {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  filter: drop-shadow(0 0 3px rgba(40, 160, 255, 0.95)) drop-shadow(0 0 16px rgba(0, 110, 230, 0.75));
-}
-.m-menu-streaks path {
-  fill: none;
-  stroke-width: 2px;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
 }
 
 .m-menu-list {
@@ -292,7 +321,7 @@ img {
   height: 2.625em;
   padding-left: 1.45em;
   border-radius: 9999px;
-  color: #c6cedf;
+  color: var(--text);
   font-weight: 450;
   line-height: 1;
   transition: color 0.2s ease, background-color 0.2s ease;
@@ -304,56 +333,56 @@ img {
   height: 1.6em;
   margin: -0.15em;
   stroke-width: 1.4;
-  color: #bdc6dc;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
 }
+/* Link hover / press: lime text on the hover surface */
 .m-menu-item:not(.is-active):hover,
 .m-menu-item:not(.is-active):active {
-  color: #fff;
-  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--accent);
+  background-color: var(--surface-2);
+}
+.m-menu-item:not(.is-active):hover .m-menu-ico,
+.m-menu-item:not(.is-active):active .m-menu-ico {
+  color: var(--accent);
 }
 .m-menu-item:focus-visible,
 .m-menu-cta:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-/* The active link: glass pill lit from below, with a bright cyan bar in its left end */
+/* The active link: a raised --surface pill, lime label and icon, lime bar in its left end */
 .m-menu-item.is-active {
   height: 2.9em;
   margin-block: 0.34em;
   overflow: hidden;
-  color: #fff;
+  color: var(--accent);
   font-weight: 700;
-  background:
-    radial-gradient(70% 100% at 55% 120%, rgba(30, 130, 235, 0.4), transparent 70%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 45%),
-    linear-gradient(90deg, #00326e 0%, #012453 22%, #011834 55%, #021b39 100%);
-  box-shadow: -6px 0 16px -6px rgba(0, 254, 255, 0.75), 0 6px 18px -10px rgba(30, 179, 234, 0.5);
+  background: var(--surface);
 }
 .m-menu-item.is-active::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: 0.22em;
-  background: linear-gradient(90deg, #6ff5ff, #1fe2ff);
-  box-shadow: 0 0 10px 2px rgba(0, 254, 255, 0.55);
+  background: var(--accent);
   pointer-events: none;
 }
-/* 1px outline: bright cyan at the bottom-left, fading to dim blue at the top-right */
+/* 1px --border outline (drawn inside, so the rounded clip doesn't cut it) */
 .m-menu-item.is-active::after {
   content: "";
   position: absolute;
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(to top right, #2fd0ff 0%, #1eb3ea 30%, rgba(14, 110, 190, 0.75) 65%, rgba(10, 80, 140, 0.45) 100%);
+  background: var(--border);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
 .m-menu-item.is-active .m-menu-ico {
-  color: #0ad4f5;
-  filter: drop-shadow(0 0 6px rgba(10, 212, 245, 0.45));
+  color: var(--accent);
 }
 
 .m-menu-cta {
@@ -366,10 +395,14 @@ img {
   height: 2.7em;
   margin: 1.66em auto 0;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #f3f5fa, #f4f7fb);
-  color: #05070d;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
-  box-shadow: 0 0 22px rgba(37, 130, 235, 0.35), 0 6px 18px -6px rgba(56, 189, 248, 0.55);
+  transition: background-color 0.2s ease;
+}
+.m-menu-cta:hover,
+.m-menu-cta:active {
+  background: var(--accent-hover);
 }
 /* Same trick as the icons: the arrow is drawn small inside its box */
 .m-menu-cta svg {
@@ -377,4 +410,74 @@ img {
   height: 1.9em;
   margin: -0.5em;
   stroke-width: 1.4;
+}
+
+/* ==========================================================================
+   HERO ORBS: decorative dark spheres behind the hero's scrolled view
+   Each is lit from its bottom-right edge with --orb-light (never lime), with a
+   faint grain on top. Purely decorative: aria-hidden, no pointer events.
+   ========================================================================== */
+.hero-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* fade out near the bottom so an orb never ends in a hard line where the hero ends */
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  /* rim light: transparent near the top-left, brightening to --orb-light at the
+     bottom-right edge (that edge is ~78% of the way along this gradient) */
+  background:
+    radial-gradient(circle farthest-corner at 32% 30%,
+      transparent 0%,
+      transparent 42%,
+      color-mix(in srgb, var(--orb-light) 35%, transparent) 62%,
+      var(--orb-light) 78%,
+      transparent 80%),
+    color-mix(in srgb, var(--surface) 55%, transparent);
+}
+/* grain: SVG fractal noise, blended over the orb */
+.hero-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+.hero-orb-1 {
+  width: 42vmax;
+  height: 42vmax;
+  top: -18vmax;
+  left: -12vmax;
+  animation: orb-float 26s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 30vmax;
+  height: 30vmax;
+  bottom: -14vmax;
+  left: 28%;
+  animation: orb-float 32s ease-in-out -8s infinite reverse;
+}
+.hero-orb-3 {
+  width: 16vmax;
+  height: 16vmax;
+  top: 14%;
+  left: 40%;
+  animation: orb-float 22s ease-in-out -4s infinite;
+}
+@keyframes orb-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(1.5vmax, -2vmax, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb {
+    animation: none;
+  }
 }

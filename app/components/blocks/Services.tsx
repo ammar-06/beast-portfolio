@@ -38,7 +38,7 @@ const Services = () => {
     <section id="services" className="py-32 bg-transparent relative overflow-hidden">
       
       {/* Separator Line */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent"></div>
+      <div className="absolute top-0 left-0 w-full h-px bg-border"></div>
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         
@@ -49,9 +49,9 @@ const Services = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
             transition={lightAnim}
-            className="text-4xl md:text-5xl font-black text-white mb-6"
+            className="text-4xl md:text-5xl font-black text-text mb-6"
           >
-            Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">Services</span>
+            Technical Services
           </motion.h2>
           
           <motion.p
@@ -59,9 +59,9 @@ const Services = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
             transition={{ ...lightAnim, delay: 0.1 }}
-            className="text-zinc-400 text-lg max-w-2xl md:mx-0 mx-auto"
+            className="text-text-muted text-lg max-w-2xl md:mx-0 mx-auto"
           >
-            I bridge the gap between <span className="text-zinc-200">cutting-edge AI</span> and <span className="text-zinc-200">practical business automation</span>. Here is how I can help you scale.
+            I bridge the gap between <span className="text-text">cutting-edge AI</span> and <span className="text-text">practical business automation</span>. Here is how I can help you scale.
           </motion.p>
         </div>
 
@@ -81,18 +81,18 @@ const Services = () => {
                 className="h-full" 
               >
                 {/* 2. WRAP CONTENT WITH SPOTLIGHT CARD */}
-                <SpotlightCard className="p-8 h-full rounded-3xl bg-[#111111]/60 backdrop-blur-md border border-zinc-800 hover:border-zinc-700 transition-colors">
+                <SpotlightCard className="p-8 h-full rounded-3xl bg-surface border border-border hover:bg-surface-2 transition-colors">
                     
                     <div className="relative z-10">
-                      <div className="w-14 h-14 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-blue-500/50 transition-transform duration-300">
-                        <Icon className="w-7 h-7 text-white group-hover:text-blue-400 transition-colors" />
+                      <div className="w-14 h-14 rounded-2xl bg-bg border border-border flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-border-strong transition-transform duration-300">
+                        <Icon className="w-7 h-7 text-text" />
                       </div>
 
-                      <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-100 transition-colors">
+                      <h3 className="text-2xl font-bold text-text mb-4">
                         {service.title}
                       </h3>
 
-                      <p className="text-zinc-400 leading-relaxed mb-8 text-sm">
+                      <p className="text-text-muted leading-relaxed mb-8 text-sm">
                         {service.description}
                       </p>
 
@@ -100,7 +100,7 @@ const Services = () => {
                         {service.tags.map((tag, tIdx) => (
                           <span 
                             key={tIdx} 
-                            className="px-3 py-1 text-xs font-medium text-blue-200 bg-blue-900/10 border border-blue-900/20 rounded-full"
+                            className="px-3 py-1 text-xs font-medium text-text-muted bg-surface-2 border border-border rounded-full"
                           >
                             {tag}
                           </span>

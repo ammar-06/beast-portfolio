@@ -101,10 +101,10 @@ const Hero = () => {
     return () => clearTimeout(timer);
   }, [visibleCount, isDeleting, totalChars]);
 
-  const bgTheme = "#0a0a0a"; 
+  const bgTheme = "var(--bg)";
 
   return (
-    <section ref={containerRef} className={`relative ${isMobile ? 'bg-transparent flex flex-col w-full' : 'bg-black h-[150vh]'}`}>
+    <section ref={containerRef} className={`relative ${isMobile ? 'bg-transparent flex flex-col w-full' : 'bg-bg h-[150vh]'}`}>
       {/* Sticky container holds the layout in viewport while scrolling */}
       <div className={isMobile ? "w-full flex flex-col" : "sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center"}>
 
@@ -135,16 +135,16 @@ const Hero = () => {
             </video>
 
             {/* Dark overlay for contrast */}
-            <div className="absolute inset-0 bg-black/20 md:bg-black/40 pointer-events-none"></div>
+            <div className="absolute inset-0 bg-bg/20 md:bg-bg/40 pointer-events-none"></div>
 
             {/* Video overlay text */}
             {/* Upright screens: at the bottom, under the beard. Landscape (md+): vertically centred
                 beside the face, with .hero-name sizing the name to the space left of the face. */}
             <div className="absolute bottom-12 md:bottom-16 md:landscape:bottom-auto md:landscape:top-1/2 md:landscape:-translate-y-1/2 left-6 md:left-16 lg:left-24 z-20 pointer-events-none">
-              <h1 className="hero-name text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-white leading-[1.1] mb-2 md:mb-4 drop-shadow-xl tracking-tight">
+              <h1 className="hero-name text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-text leading-[1.1] mb-2 md:mb-4 drop-shadow-xl tracking-tight">
                 Ammar <br /> Ahmad
               </h1>
-              <p className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 text-lg md:text-3xl font-bold tracking-[0.1em] uppercase max-w-lg leading-relaxed drop-shadow-md">
+              <p className="text-accent text-lg md:text-3xl font-bold tracking-[0.1em] uppercase max-w-lg leading-relaxed drop-shadow-md">
                 Ai Engineer
               </p>
 
@@ -153,12 +153,12 @@ const Hero = () => {
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause video" : "Play video"}
                 title={isPlaying ? "Pause video" : "Play video"}
-                className="pointer-events-auto mt-6 md:mt-8 w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/40 hover:border-white/70 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition-all duration-300 group cursor-pointer"
+                className="pointer-events-auto mt-6 md:mt-8 w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center bg-bg/40 hover:bg-surface-2 backdrop-blur-md border border-border-strong hover:scale-105 transition-all duration-300 group cursor-pointer"
               >
                 {isPlaying ? (
-                  <Pause className="w-7 h-7 md:w-8 md:h-8 text-white/90" />
+                  <Pause className="w-7 h-7 md:w-8 md:h-8 text-text" />
                 ) : (
-                  <Play className="w-7 h-7 md:w-8 md:h-8 text-white/90 ml-1 group-hover:scale-110 transition-transform duration-300" />
+                  <Play className="w-7 h-7 md:w-8 md:h-8 text-text ml-1 group-hover:scale-110 transition-transform duration-300" />
                 )}
               </button>
             </div>
@@ -170,6 +170,13 @@ const Hero = () => {
           className={isMobile ? "relative w-full min-h-[100dvh] z-20 flex flex-col justify-center px-6 py-20" : "absolute inset-0 z-20 flex flex-col md:flex-row items-center justify-between pointer-events-none"}
           style={{ opacity: isMobile ? 1 : textOpacity }}
         >
+          {/* Decorative 3D orbs (styles: globals.css -> "HERO ORBS") */}
+          <div className="hero-orbs" aria-hidden="true">
+            <span className="hero-orb hero-orb-1" />
+            <span className="hero-orb hero-orb-2" />
+            <span className="hero-orb hero-orb-3" />
+          </div>
+
           {/* Background image styling from their original code */}
           <motion.div 
             className="absolute -top-24 right-0 w-[80%] md:w-[60%] h-[120%] z-0 pointer-events-none hidden md:block"
@@ -190,7 +197,7 @@ const Hero = () => {
               className="w-full h-full object-cover object-top opacity-100 brightness-75" 
             />
             {/* Bottom fade only, side fade is handled by the maskImage above */}
-            <div className="absolute bottom-0 w-full h-32 z-10 bg-gradient-to-t from-[#0a0a0a] to-transparent"></div>
+            <div className="absolute bottom-0 w-full h-32 z-10 bg-gradient-to-t from-bg to-transparent"></div>
           </motion.div>
 
           <motion.div 
@@ -201,12 +208,12 @@ const Hero = () => {
                 {/* --- NAME & TYPING EFFECT --- */}
                 <div className="relative group w-fit mb-4 min-h-[90px] md:min-h-[120px]">
                     <h1 className="font-extrabold leading-none tracking-tighter uppercase whitespace-nowrap cursor-default flex flex-wrap text-4xl sm:text-6xl lg:text-7xl xl:text-8xl">
-                      <span className="flex mr-4 text-white group-hover:text-gray-200 transition-colors">
+                      <span className="flex mr-4 text-text">
                         {firstName.split("").map((letter, i) => (
                           <span key={i} className={`transition-opacity duration-100 ${i < visibleCount ? "opacity-100" : "opacity-0"}`}>{letter}</span>
                         ))}
                       </span>
-                      <span className="flex text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400 drop-shadow-lg">
+                      <span className="flex text-text">
                         {lastName.split("").map((letter, i) => {
                            const globalIndex = i + firstName.length;
                            return <span key={i} className={`transition-opacity duration-100 ${globalIndex < visibleCount ? "opacity-100" : "opacity-0"}`}>{letter}</span>;
@@ -216,53 +223,53 @@ const Hero = () => {
                     <motion.div 
                        animate={{ width: `${(visibleCount / totalChars) * 100}%` }}
                        transition={{ type: "tween", ease: "linear", duration: isDeleting ? 0.1 : 0.15 }}
-                       className="h-2 bg-gradient-to-r from-blue-500 to-cyan-400 mt-4 rounded-full opacity-80"
+                       className="h-2 bg-border-strong mt-4 rounded-full"
                     ></motion.div>
                 </div>
 
-                <div className="mt-6 text-xl md:text-3xl font-bold text-gray-200 max-w-xl leading-tight">
+                <div className="mt-6 text-xl md:text-3xl font-bold text-text max-w-xl leading-tight">
                   Orchestrating Autonomous Workflows. <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Powered by AI.</span>
+                  Powered by AI.
                 </div>
 
-                <div className="mt-6 text-gray-300 text-base md:text-lg max-w-lg leading-relaxed">
-                  <strong className="text-white">AI Engineer</strong> architecting resilient, self-governing systems. Enabling Artificial Intelligence to reason, plan, and execute complex business logic autonomously.
+                <div className="mt-6 text-text-muted text-base md:text-lg max-w-lg leading-relaxed">
+                  <strong className="text-text">AI Engineer</strong> architecting resilient, self-governing systems. Enabling Artificial Intelligence to reason, plan, and execute complex business logic autonomously.
                 </div>
 
                 {/* --- BUTTON GRID --- */}
                 <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg pb-10">
-                  <a href="#projects" className={`${btnBaseClass} bg-white text-black hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]`}>
-                    <div className="absolute inset-0 bg-gray-200 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
+                  <a href="#projects" className={`${btnBaseClass} bg-accent text-on-accent hover:scale-105`}>
+                    <div className="absolute inset-0 bg-accent-hover transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                     <span className="relative z-10 flex items-center gap-2">
                         View My Work 
                         <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                     </span>
                   </a>
                   
-                  <a href="#contact" className={`${btnBaseClass} text-white border border-white/20 hover:border-white/40`}>
-                    <div className="absolute inset-0 bg-white/10 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
+                  <a href="#contact" className={`${btnBaseClass} text-text border border-border-strong`}>
+                    <div className="absolute inset-0 bg-surface-2 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                     <span className="relative z-10 flex items-center gap-2">
                       <Mail className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" /> 
                       Contact Me
                     </span>
                   </a>
 
-                  <a href="/Ammar_Ahmad_CV.pdf" download className={`${btnBaseClass} text-zinc-300 border border-zinc-700 hover:text-white hover:border-zinc-500`}>
-                    <div className="absolute inset-0 bg-zinc-800 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
+                  <a href="/Ammar_Ahmad_CV.pdf" download className={`${btnBaseClass} text-text border border-border-strong`}>
+                    <div className="absolute inset-0 bg-surface-2 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                     <span className="relative z-10 flex items-center gap-2">
                       <Download className="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" />
                       Download CV
                     </span>
                   </a>
 
-                  <div className={`${btnBaseClass} border border-zinc-700 bg-zinc-900/50`}>
-                      <div className="absolute inset-0 bg-zinc-800 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
+                  <div className={`${btnBaseClass} border border-border-strong bg-surface`}>
+                      <div className="absolute inset-0 bg-surface-2 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                       <div className="relative z-10 flex items-center gap-6">
-                        <Link href="https://www.linkedin.com/in/ammar-ahmad2408/" target="_blank" className="text-zinc-400 hover:text-[#0077b5] hover:scale-110 transition-all duration-300">
+                        <Link href="https://www.linkedin.com/in/ammar-ahmad2408/" target="_blank" className="text-text-muted hover:text-accent hover:scale-110 transition-all duration-300">
                           <Linkedin className="w-6 h-6" />
                         </Link>
-                        <div className="w-px h-5 bg-zinc-600 pointer-events-none"></div>
-                        <Link href="https://www.upwork.com/freelancers/~0196c931ce0a2a9851" target="_blank" className="text-zinc-400 hover:text-[#14a800] hover:scale-110 transition-all duration-300" aria-label="Upwork Profile">
+                        <div className="w-px h-5 bg-border-strong pointer-events-none"></div>
+                        <Link href="https://www.upwork.com/freelancers/~0196c931ce0a2a9851" target="_blank" className="text-text-muted hover:text-accent hover:scale-110 transition-all duration-300" aria-label="Upwork Profile">
                           <UpworkIcon className="w-8 h-8" />
                         </Link>
                       </div>

@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 export const SpotlightCard = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
   const divRef = useRef<HTMLDivElement>(null);
@@ -19,14 +20,14 @@ export const SpotlightCard = ({ children, className = "" }: { children: React.Re
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsFocused(true)}
       onMouseLeave={() => setIsFocused(false)}
-      className={`relative rounded-xl border border-white/10 bg-zinc-900/50 overflow-hidden ${className}`}
+      className={cn("relative rounded-xl border border-border bg-surface overflow-hidden", className)}
     >
       {/* The Spotlight Glow */}
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
         style={{
           opacity: isFocused ? 1 : 0,
-          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(59, 130, 246, 0.15), transparent 40%)`,
+          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, color-mix(in srgb, var(--text) 6%, transparent), transparent 40%)`,
         }}
       />
       

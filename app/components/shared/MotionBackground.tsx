@@ -4,6 +4,11 @@ import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { type Container, type Engine, type ISourceOptions } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 
+// Particles are drawn on a canvas, which can't use CSS variables, so read the palette
+// from globals.css at runtime (on the server there is no palette to read yet).
+const cssVar = (name: string) =>
+  typeof window === "undefined" ? "" : getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
 const particlesInit = async (engine: Engine): Promise<void> => {
   await loadSlim(engine);
 };
@@ -17,7 +22,7 @@ export const MotionBackground = () => {
     () => ({
       background: {
         color: {
-          value: "#050505", // Deep dark background
+          value: "transparent", // the page's --bg shows through
         },
       },
       fpsLimit: 60,
@@ -44,10 +49,10 @@ export const MotionBackground = () => {
       },
       particles: {
         color: {
-          value: "#0ea5e9", // Tailwind cyan-500
+          value: cssVar("--text-muted"),
         },
         links: {
-          color: "#3b82f6", // Tailwind blue-500
+          color: cssVar("--orb-light"),
           distance: 120,
           enable: false,
           opacity: 0.1,

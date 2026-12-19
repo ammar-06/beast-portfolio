@@ -101,18 +101,18 @@ const Hero = () => {
     return () => clearTimeout(timer);
   }, [visibleCount, isDeleting, totalChars]);
 
-  const bgTheme = "var(--bg)";
+  const bgTheme = "var(--grad-hero)";
 
   return (
-    <section ref={containerRef} className={`relative ${isMobile ? 'bg-transparent flex flex-col w-full' : 'bg-bg h-[150vh]'}`}>
+    <section ref={containerRef} className={`relative ${isMobile ? 'bg-transparent flex flex-col w-full' : 'bg-surface h-[150vh]'}`}>
       {/* Sticky container holds the layout in viewport while scrolling */}
       <div className={isMobile ? "w-full flex flex-col" : "sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center"}>
 
-        {/* Scrolled background: Dark elegant background from user's old code */}
+        {/* Scrolled background: the soft hero gradient fades in as you scroll */}
         {!isMobile && (
           <motion.div 
             className="absolute inset-0 z-0"
-            style={{ opacity: bgOpacity, backgroundColor: bgTheme }}
+            style={{ opacity: bgOpacity, backgroundImage: bgTheme }}
           />
         )}
 
@@ -134,17 +134,17 @@ const Hero = () => {
               Your browser does not support the video tag.
             </video>
 
-            {/* Dark overlay for contrast */}
-            <div className="absolute inset-0 bg-bg/20 md:bg-bg/40 pointer-events-none"></div>
+            {/* Thin dark overlay: the video is a dark scene, so its text stays white (the one dark area) */}
+            <div className="absolute inset-0 bg-text/20 md:bg-text/40 pointer-events-none"></div>
 
             {/* Video overlay text */}
             {/* Upright screens: at the bottom, under the beard. Landscape (md+): vertically centred
                 beside the face, with .hero-name sizing the name to the space left of the face. */}
             <div className="absolute bottom-12 md:bottom-16 md:landscape:bottom-auto md:landscape:top-1/2 md:landscape:-translate-y-1/2 left-6 md:left-16 lg:left-24 z-20 pointer-events-none">
-              <h1 className="hero-name text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-text leading-[1.1] mb-2 md:mb-4 drop-shadow-xl tracking-tight">
+              <h1 className="hero-name text-5xl md:text-8xl lg:text-[7rem] font-extrabold text-on-media leading-[1.1] mb-2 md:mb-4 drop-shadow-xl tracking-tight">
                 Ammar <br /> Ahmad
               </h1>
-              <p className="text-accent text-lg md:text-3xl font-bold tracking-[0.1em] uppercase max-w-lg leading-relaxed drop-shadow-md">
+              <p className="bg-grad-cta bg-clip-text text-transparent w-fit text-lg md:text-3xl font-bold tracking-[0.1em] uppercase max-w-lg leading-relaxed">
                 Ai Engineer
               </p>
 
@@ -153,12 +153,12 @@ const Hero = () => {
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause video" : "Play video"}
                 title={isPlaying ? "Pause video" : "Play video"}
-                className="pointer-events-auto mt-6 md:mt-8 w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center bg-bg/40 hover:bg-surface-2 backdrop-blur-md border border-border-strong hover:scale-105 transition-all duration-300 group cursor-pointer"
+                className="pointer-events-auto mt-6 md:mt-8 w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center bg-text/40 hover:bg-text/60 backdrop-blur-md border border-on-media/50 hover:scale-105 transition-all duration-300 group cursor-pointer"
               >
                 {isPlaying ? (
-                  <Pause className="w-7 h-7 md:w-8 md:h-8 text-text" />
+                  <Pause className="w-7 h-7 md:w-8 md:h-8 text-on-media" />
                 ) : (
-                  <Play className="w-7 h-7 md:w-8 md:h-8 text-text ml-1 group-hover:scale-110 transition-transform duration-300" />
+                  <Play className="w-7 h-7 md:w-8 md:h-8 text-on-media ml-1 group-hover:scale-110 transition-transform duration-300" />
                 )}
               </button>
             </div>
@@ -167,7 +167,7 @@ const Hero = () => {
 
         {/* --- SCROLLED VIEW: THE USER'S OLD CODE IMPLEMENTATION --- */}
         <motion.div
-          className={isMobile ? "relative w-full min-h-[100dvh] z-20 flex flex-col justify-center px-6 py-20" : "absolute inset-0 z-20 flex flex-col md:flex-row items-center justify-between pointer-events-none"}
+          className={isMobile ? "relative w-full min-h-[100dvh] z-20 flex flex-col justify-center px-6 py-20 bg-grad-hero" : "absolute inset-0 z-20 flex flex-col md:flex-row items-center justify-between pointer-events-none"}
           style={{ opacity: isMobile ? 1 : textOpacity }}
         >
           {/* Decorative 3D orbs (styles: globals.css -> "HERO ORBS") */}
@@ -197,7 +197,7 @@ const Hero = () => {
               className="w-full h-full object-cover object-top opacity-100 brightness-75" 
             />
             {/* Bottom fade only, side fade is handled by the maskImage above */}
-            <div className="absolute bottom-0 w-full h-32 z-10 bg-gradient-to-t from-bg to-transparent"></div>
+            <div className="absolute bottom-0 w-full h-32 z-10 bg-gradient-to-t from-surface to-transparent"></div>
           </motion.div>
 
           <motion.div 
@@ -223,7 +223,7 @@ const Hero = () => {
                     <motion.div 
                        animate={{ width: `${(visibleCount / totalChars) * 100}%` }}
                        transition={{ type: "tween", ease: "linear", duration: isDeleting ? 0.1 : 0.15 }}
-                       className="h-2 bg-border-strong mt-4 rounded-full"
+                       className="h-2 bg-grad-cta mt-4 rounded-full"
                     ></motion.div>
                 </div>
 
@@ -238,15 +238,15 @@ const Hero = () => {
 
                 {/* --- BUTTON GRID --- */}
                 <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg pb-10">
-                  <a href="#projects" className={`${btnBaseClass} bg-accent text-on-accent hover:scale-105`}>
-                    <div className="absolute inset-0 bg-accent-hover transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
+                  <a href="#projects" className={`${btnBaseClass} bg-grad-cta text-on-accent hover:scale-105`}>
+                    <div className="absolute inset-0 bg-grad-cta-hover transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                     <span className="relative z-10 flex items-center gap-2">
                         View My Work 
                         <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                     </span>
                   </a>
                   
-                  <a href="#contact" className={`${btnBaseClass} text-text border border-border-strong`}>
+                  <a href="#contact" className={`${btnBaseClass} text-text bg-grad-card border border-border`}>
                     <div className="absolute inset-0 bg-surface-2 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                     <span className="relative z-10 flex items-center gap-2">
                       <Mail className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" /> 
@@ -254,7 +254,7 @@ const Hero = () => {
                     </span>
                   </a>
 
-                  <a href="/Ammar_Ahmad_CV.pdf" download className={`${btnBaseClass} text-text border border-border-strong`}>
+                  <a href="/Ammar_Ahmad_CV.pdf" download className={`${btnBaseClass} text-text bg-grad-card border border-border`}>
                     <div className="absolute inset-0 bg-surface-2 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                     <span className="relative z-10 flex items-center gap-2">
                       <Download className="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" />
@@ -262,13 +262,13 @@ const Hero = () => {
                     </span>
                   </a>
 
-                  <div className={`${btnBaseClass} border border-border-strong bg-surface`}>
+                  <div className={`${btnBaseClass} border border-border bg-grad-card`}>
                       <div className="absolute inset-0 bg-surface-2 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out z-0 pointer-events-none"></div>
                       <div className="relative z-10 flex items-center gap-6">
                         <Link href="https://www.linkedin.com/in/ammar-ahmad2408/" target="_blank" className="text-text-muted hover:text-accent hover:scale-110 transition-all duration-300">
                           <Linkedin className="w-6 h-6" />
                         </Link>
-                        <div className="w-px h-5 bg-border-strong pointer-events-none"></div>
+                        <div className="w-px h-5 bg-border pointer-events-none"></div>
                         <Link href="https://www.upwork.com/freelancers/~0196c931ce0a2a9851" target="_blank" className="text-text-muted hover:text-accent hover:scale-110 transition-all duration-300" aria-label="Upwork Profile">
                           <UpworkIcon className="w-8 h-8" />
                         </Link>

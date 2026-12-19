@@ -59,7 +59,7 @@ export const About = () => {
 
             {/* --- THE PROBLEM BLOCK (Animated) --- */}
             <motion.div 
-                className="mb-8 pl-6 border-l-2 border-border-strong hover:border-text-muted hover:bg-surface rounded-r-xl pr-4 py-2 cursor-default transition-colors"
+                className="mb-8 pl-6 border-l-2 border-border-strong hover:border-text-muted hover:bg-surface-2 rounded-r-xl pr-4 py-2 cursor-default transition-colors"
                 initial={{ x: 0 }}
                 whileHover={{ scale: 1.02, x: 10 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -72,7 +72,7 @@ export const About = () => {
 
             {/* --- THE SOLUTION BLOCK (Animated) --- */}
             <motion.div 
-                className="pl-6 border-l-2 border-text-muted hover:border-text hover:bg-surface rounded-r-xl pr-4 py-2 cursor-default transition-colors"
+                className="pl-6 border-l-2 border-text-muted hover:border-text hover:bg-surface-2 rounded-r-xl pr-4 py-2 cursor-default transition-colors"
                 initial={{ x: 0 }}
                 whileHover={{ scale: 1.02, x: 10 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -102,9 +102,9 @@ export const About = () => {
                   key={index}
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="p-4 rounded-xl bg-surface border border-border hover:bg-surface-2 hover:border-border-strong transition-colors flex items-center gap-4 group cursor-default"
+                  className="p-4 rounded-xl bg-grad-card border border-border shadow-card hover:border-brand/40 transition-colors flex items-center gap-4 group cursor-default"
                 >
-                  <div className="p-2 rounded-lg bg-bg text-text-muted group-hover:text-text transition-colors">
+                  <div className="p-2 rounded-lg bg-surface-2 text-text-muted group-hover:text-accent transition-colors">
                     {skill.icon}
                   </div>
                   <span className="text-text font-medium text-sm">

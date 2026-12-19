@@ -15,7 +15,7 @@ const lightAnim = {
 
 const Certifications = () => {
   return (
-    <section id="certifications" className="pt-40 pb-24 bg-transparent relative overflow-hidden">
+    <section id="certifications" className="pt-40 pb-24 bg-grad-section relative overflow-hidden">
       
       {/* SEPARATOR LINE */}
       <div className="absolute top-0 left-0 w-full h-px bg-border"></div>
@@ -38,7 +38,7 @@ const Certifications = () => {
             whileInView={{ width: 80, opacity: 1 }}
             viewport={{ once: false }}
             transition={{ ...lightAnim, delay: 0.2 }}
-            className="h-1 bg-border-strong rounded-full"
+            className="h-1 bg-grad-cta rounded-full"
           />
         </div>
 
@@ -53,7 +53,7 @@ const Certifications = () => {
                 transition={lightAnim}
                 className="text-2xl font-bold text-text flex items-center gap-2 mb-6"
             >
-                <GraduationCap className="text-text-muted" /> Academic Background
+                <GraduationCap className="text-accent" /> Academic Background
             </motion.h3>
             
             <div className="relative border-l border-border ml-3 space-y-12">
@@ -66,10 +66,10 @@ const Certifications = () => {
                         transition={{ ...lightAnim, delay: idx * 0.1 }}
                         className="relative pl-8"
                     >
-                        <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-text-muted"></div>
+                        <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-brand"></div>
                         <h4 className="text-lg font-bold text-text">{edu.institution}</h4>
                         <p className="text-text text-sm font-medium mb-2">{edu.degree}</p>
-                        <span className="text-xs text-text-muted bg-surface px-2 py-1 rounded border border-border">
+                        <span className="text-xs text-text-muted bg-bg px-2 py-1 rounded border border-border">
                             {edu.date}
                         </span>
                         <p className="text-text-muted text-sm mt-3 leading-relaxed">
@@ -89,7 +89,7 @@ const Certifications = () => {
                 transition={lightAnim}
                 className="text-2xl font-bold text-text flex items-center gap-2 mb-8"
             >
-                <Award className="text-text-muted" /> Professional Certifications
+                <Award className="text-accent" /> Professional Certifications
             </motion.h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -103,9 +103,9 @@ const Certifications = () => {
                             transition={{ ...lightAnim, delay: idx * 0.1 }}
                             whileHover={{ y: -5 }}
                             // OPTIMIZATION: Solid BG
-                            className="bg-surface border border-border rounded-xl p-4 h-full hover:border-border-strong hover:bg-surface-2 transition-colors cursor-pointer flex flex-col"
+                            className="bg-grad-card border border-border shadow-card rounded-xl p-4 h-full hover:border-brand/40 transition-colors cursor-pointer flex flex-col"
                         >
-                            <div className="relative w-full h-32 mb-3 rounded-lg overflow-hidden bg-bg border border-border">
+                            <div className="relative w-full h-32 mb-3 rounded-lg overflow-hidden bg-surface-2 border border-border">
                                 <Image 
                                    src={cert.image} 
                                    alt={cert.title} 

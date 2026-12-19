@@ -20,14 +20,14 @@ export const SpotlightCard = ({ children, className = "" }: { children: React.Re
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsFocused(true)}
       onMouseLeave={() => setIsFocused(false)}
-      className={cn("relative rounded-xl border border-border bg-surface overflow-hidden", className)}
+      className={cn("relative rounded-xl border border-border bg-grad-card shadow-card overflow-hidden", className)}
     >
       {/* The Spotlight Glow */}
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
         style={{
           opacity: isFocused ? 1 : 0,
-          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, color-mix(in srgb, var(--text) 6%, transparent), transparent 40%)`,
+          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, color-mix(in srgb, var(--brand-orange) 8%, transparent), transparent 40%)`,
         }}
       />
       

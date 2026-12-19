@@ -52,7 +52,7 @@ export const MotionBackground = () => {
           value: cssVar("--text-muted"),
         },
         links: {
-          color: cssVar("--orb-light"),
+          color: cssVar("--border-light"),
           distance: 120,
           enable: false,
           opacity: 0.1,

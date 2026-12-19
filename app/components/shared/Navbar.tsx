@@ -38,7 +38,7 @@ const getActiveSection = (): NavIconName => {
   return current;
 };
 
-// Letters roll up one after another on hover, revealing a lime copy (see .nav-roll in globals.css)
+// Letters roll up one after another on hover, revealing an orange copy (see .nav-roll in globals.css)
 const RollText = ({ text }: { text: string }) => (
   <>
     <span className="sr-only">{text}</span>
@@ -139,7 +139,7 @@ const Navbar = () => {
           "fixed top-4 right-4 z-50 transition-all duration-500",
           isCentered ? "lg:inset-x-0 lg:mx-auto lg:w-fit" : "lg:right-6",
           "border border-border rounded-full",
-          "bg-surface/85 backdrop-blur-md",
+          "bg-bg/85 backdrop-blur-md shadow-card",
           "p-0.5 lg:p-1 flex items-center justify-between gap-1"
         )}
       >
@@ -183,7 +183,7 @@ const Navbar = () => {
           rel="noopener noreferrer"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="nav-cta group hidden lg:inline-flex items-center gap-1 ml-1 bg-accent text-on-accent hover:bg-accent-hover pl-3.5 pr-3 py-1.5 rounded-full text-[13px] font-bold transition-colors duration-300"
+          className="nav-cta group hidden lg:inline-flex items-center gap-1 ml-1 bg-grad-cta text-on-accent hover:bg-grad-cta-hover pl-3.5 pr-3 py-1.5 rounded-full text-[13px] font-bold transition-colors duration-300"
         >
           <RollText text="Let's Talk" />
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -268,7 +268,7 @@ const Navbar = () => {
             <button
               aria-label="Close Menu"
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 z-10 w-[42px] h-[42px] rounded-full flex items-center justify-center bg-surface border border-border-strong text-text hover:bg-surface-2 transition-colors"
+              className="absolute top-4 right-4 z-10 w-[42px] h-[42px] rounded-full flex items-center justify-center bg-bg border border-border shadow-card text-text hover:bg-surface-2 transition-colors"
             >
               <X className="w-[23px] h-[23px]" strokeWidth={2} />
             </button>

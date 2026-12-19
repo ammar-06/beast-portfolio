@@ -35,7 +35,7 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="services" className="py-32 bg-transparent relative overflow-hidden">
+    <section id="services" className="py-32 bg-grad-section relative overflow-hidden">
       
       {/* Separator Line */}
       <div className="absolute top-0 left-0 w-full h-px bg-border"></div>
@@ -81,11 +81,11 @@ const Services = () => {
                 className="h-full" 
               >
                 {/* 2. WRAP CONTENT WITH SPOTLIGHT CARD */}
-                <SpotlightCard className="p-8 h-full rounded-3xl bg-surface border border-border hover:bg-surface-2 transition-colors">
+                <SpotlightCard className="p-8 h-full rounded-3xl bg-grad-card border border-border shadow-card hover:border-brand/40 transition-colors">
                     
                     <div className="relative z-10">
-                      <div className="w-14 h-14 rounded-2xl bg-bg border border-border flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-border-strong transition-transform duration-300">
-                        <Icon className="w-7 h-7 text-text" />
+                      <div className="w-14 h-14 rounded-2xl bg-surface-2 border border-border flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-border-strong transition-transform duration-300">
+                        <Icon className="w-7 h-7 text-accent" />
                       </div>
 
                       <h3 className="text-2xl font-bold text-text mb-4">
@@ -100,7 +100,7 @@ const Services = () => {
                         {service.tags.map((tag, tIdx) => (
                           <span 
                             key={tIdx} 
-                            className="px-3 py-1 text-xs font-medium text-text-muted bg-surface-2 border border-border rounded-full"
+                            className="px-3 py-1 text-xs font-medium text-text-muted bg-bg border border-border rounded-full"
                           >
                             {tag}
                           </span>

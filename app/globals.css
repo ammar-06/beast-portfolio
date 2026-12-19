@@ -5,28 +5,59 @@
 
 /* ==========================================================================
    COLOUR PALETTE: the single source of truth for every colour on the site.
-   Change colours here only. The site is dark-only.
-   Lime (--accent) is the only bright colour, and is used only for: primary
-   CTA buttons, link hover, the active nav item, focus rings, and the one
-   highlighted hero word ("AI ENGINEER"). Never large areas, never body text.
+   Light theme on the Kora.X brand palette. Change colours here only.
+   - Backgrounds are soft gradients in the white / cream / peach range.
+   - Text is always solid: --text-primary, --text-muted, --brand-orange-text.
+   - The strong orange gradient (--grad-cta) is only for buttons and small accents.
+   - The one exception to "light": the hero video keeps a thin dark overlay with
+     white text (the video is a dark scene), see --on-media.
    ========================================================================== */
 :root {
-  --bg: #0C1210;            /* page background, deep forest ink */
-  --surface: #141C18;       /* cards, navbar, raised sections */
-  --surface-2: #1B2520;     /* hover state for cards, inputs */
-  --border: rgba(241, 244, 238, 0.08);         /* card and section dividers */
-  --border-strong: rgba(241, 244, 238, 0.42);  /* outlines of buttons and inputs (3.8:1, WCAG non-text contrast) */
-  --text: #F1F4EE;          /* primary text, off-white, never pure #FFF */
-  --text-muted: #9AA79E;    /* secondary text, captions, metadata */
-  --accent: #C6F432;        /* lime, the ONLY bright colour on the site */
-  --accent-hover: #B2DE1F;
-  --on-accent: #0C1210;     /* text/icons placed on lime */
-  --orb-light: #3B4A40;     /* rim light for decorative 3D orbs */
+  /* Brand colours (exact, do not alter) */
+  --brand-orange: #FB6013;        /* primary accent: fills and decoration, not small text */
+  --brand-orange-hover: #E6510D;
+  --brand-orange-text: #B83B00;   /* orange text, links, focus ring (5.2:1+ on light backgrounds) */
+  --text-primary: #111111;        /* headings and body */
+  --text-muted: #595959;          /* secondary text */
+  --white: #FFFFFF;
+  --surface: #FDFDFD;
+  --surface-warm: #FFF3E9;
+  --border-light: #E5E5E5;
+
+  /* Gradient helper shades (only used inside gradients) */
+  --orange-light: #FF8A3D;
+  --peach: #FFE3D1;
+  --cream: #FFF8F2;
+
+  /* Extra token: outline of text inputs, which need 3:1 against the page (3.45:1) */
+  --border-input: #8A8A8A;
+
+  /* Gradients */
+  --grad-page: linear-gradient(180deg, #FFFFFF 0%, #FFF8F2 100%);
+  --grad-hero: radial-gradient(ellipse at 75% 20%, #FFE3D1 0%, #FFF3E9 35%, #FDFDFD 75%);
+  --grad-section: linear-gradient(160deg, #FDFDFD 0%, #FFF3E9 100%);
+  --grad-card: linear-gradient(145deg, #FFFFFF 0%, #FFF8F2 100%);
+  --grad-cta: linear-gradient(135deg, #FF8A3D 0%, #FB6013 55%, #E6510D 100%);
+  --grad-cta-hover: linear-gradient(135deg, #FB6013 0%, #E6510D 100%);
+  --grad-footer: linear-gradient(180deg, #FFF3E9 0%, #FFE3D1 100%);
+
+  /* Soft warm card shadow */
+  --shadow-warm: 0 8px 24px -12px rgba(251, 96, 19, 0.18);
+
+  /* Role names used by the components (they point at the brand tokens above) */
+  --bg: var(--white);                  /* plain white wells, inputs, chips */
+  --surface-2: var(--surface-warm);    /* hover fill */
+  --border: var(--border-light);
+  --border-strong: var(--border-input);
+  --text: var(--text-primary);
+  --accent: var(--brand-orange-text);  /* link hover, active nav, focus ring */
+  --on-accent: var(--text-primary);    /* text on the orange button gradient (#111: 5.0:1+ on every stop; white fails) */
+  --on-media: var(--white);            /* text over the dark hero video */
 }
 
-/* The same tokens as Tailwind colours, e.g. bg-bg, bg-surface, hover:bg-surface-2,
-   border-border, border-border-strong, text-text, text-text-muted, bg-accent,
-   hover:bg-accent-hover, text-on-accent, text-accent. Opacity works too: bg-bg/40. */
+/* The same tokens as Tailwind classes: bg-bg, bg-surface, hover:bg-surface-2, border-border,
+   border-border-strong, text-text, text-text-muted, text-accent, bg-brand, text-on-accent,
+   text-on-media, shadow-card. Opacity works too: bg-bg/85. Gradients: bg-grad-* below. */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -36,16 +67,26 @@
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
+  --color-brand: var(--brand-orange);
   --color-on-accent: var(--on-accent);
-  --color-orb-light: var(--orb-light);
+  --color-on-media: var(--on-media);
+  --shadow-card: var(--shadow-warm);
 }
+
+/* Gradient backgrounds as utilities (hover: etc. work: hover:bg-grad-cta-hover) */
+@utility bg-grad-page { background-image: var(--grad-page); }
+@utility bg-grad-hero { background-image: var(--grad-hero); }
+@utility bg-grad-section { background-image: var(--grad-section); }
+@utility bg-grad-card { background-image: var(--grad-card); }
+@utility bg-grad-cta { background-image: var(--grad-cta); }
+@utility bg-grad-cta-hover { background-image: var(--grad-cta-hover); }
+@utility bg-grad-footer { background-image: var(--grad-footer); }
 
 /* --- GLOBAL SETTINGS --- */
 html {
   scroll-behavior: smooth; /* Enables smooth scrolling for anchor links */
-  color-scheme: dark;
-  background-color: var(--bg);
+  color-scheme: light;
+  background-color: var(--white);
 }
 
 /* Optional: Makes the scrollbar look dark and premium */
@@ -56,11 +97,11 @@ html {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-2);
+  background: var(--peach);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--orb-light);
+  background: var(--orange-light);
 }
 
 /* --- PERFORMANCE OPTIMIZATIONS --- */
@@ -104,14 +145,14 @@ img {
   user-drag: none;
 }
 
-/* 4. Focus and selection: one lime focus ring everywhere (keyboard focus only) */
+/* 4. Focus and selection: one orange focus ring everywhere (keyboard focus only) */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--peach);
+  color: var(--text-primary);
 }
 
 /* --- NAVBAR HOVER ANIMATION (style inspired by ziriumai.com) --- */
@@ -144,7 +185,7 @@ img {
   outline-offset: 2px;
 }
 
-/* 2. Letter roll: each letter slides up (staggered) to reveal a lime copy below it */
+/* 2. Letter roll: each letter slides up (staggered) to reveal an orange copy below it */
 .nav-roll {
   display: inline-flex;
   overflow: hidden;
@@ -297,12 +338,12 @@ img {
 /* ==========================================================================
    MOBILE MENU (phones and tablets, below lg)
    Layout from the menu mockup; colours from the palette. The active link is a
-   --surface pill with a lime bar in its left end, and "Let's Talk" is the lime
-   primary button. Sizes are in em of .m-menu-body's font-size (the label size):
+   --grad-card pill with an orange bar in its left end, and "Let's Talk" is the
+   orange-gradient primary button. Sizes are in em of .m-menu-body's font-size (the label size):
    about 24px on a phone, smaller on narrow or short screens, 30px max on tablets.
    ========================================================================== */
 .m-menu {
-  background: var(--bg);
+  background: var(--grad-hero);
 }
 .m-menu-body {
   font-size: clamp(14px, min(6.2vw, 3.6vh), 30px);
@@ -336,7 +377,7 @@ img {
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
-/* Link hover / press: lime text on the hover surface */
+/* Link hover / press: orange text on the warm hover surface */
 .m-menu-item:not(.is-active):hover,
 .m-menu-item:not(.is-active):active {
   color: var(--accent);
@@ -351,21 +392,22 @@ img {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-/* The active link: a raised --surface pill, lime label and icon, lime bar in its left end */
+/* The active link: a raised card pill, orange label and icon, orange bar in its left end */
 .m-menu-item.is-active {
   height: 2.9em;
   margin-block: 0.34em;
   overflow: hidden;
   color: var(--accent);
   font-weight: 700;
-  background: var(--surface);
+  background: var(--grad-card);
+  box-shadow: var(--shadow-warm);
 }
 .m-menu-item.is-active::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: 0.22em;
-  background: var(--accent);
+  background: var(--grad-cta);
   pointer-events: none;
 }
 /* 1px --border outline (drawn inside, so the rounded clip doesn't cut it) */
@@ -395,14 +437,13 @@ img {
   height: 2.7em;
   margin: 1.66em auto 0;
   border-radius: 9999px;
-  background: var(--accent);
+  background: var(--grad-cta);
   color: var(--on-accent);
   font-weight: 700;
-  transition: background-color 0.2s ease;
 }
 .m-menu-cta:hover,
 .m-menu-cta:active {
-  background: var(--accent-hover);
+  background: var(--grad-cta-hover);
 }
 /* Same trick as the icons: the arrow is drawn small inside its box */
 .m-menu-cta svg {
@@ -413,9 +454,9 @@ img {
 }
 
 /* ==========================================================================
-   HERO ORBS: decorative dark spheres behind the hero's scrolled view
-   Each is lit from its bottom-right edge with --orb-light (never lime), with a
-   faint grain on top. Purely decorative: aria-hidden, no pointer events.
+   HERO ORBS: decorative soft spheres behind the hero's scrolled view
+   Peach bodies with a warm orange rim on the bottom-right edge, and a faint
+   grain on top. Purely decorative: aria-hidden, no pointer events.
    ========================================================================== */
 .hero-orbs {
   position: absolute;
@@ -430,16 +471,16 @@ img {
 .hero-orb {
   position: absolute;
   border-radius: 50%;
-  /* rim light: transparent near the top-left, brightening to --orb-light at the
+  /* rim light: transparent near the top-left, warming to orange at the
      bottom-right edge (that edge is ~78% of the way along this gradient) */
   background:
     radial-gradient(circle farthest-corner at 32% 30%,
       transparent 0%,
       transparent 42%,
-      color-mix(in srgb, var(--orb-light) 35%, transparent) 62%,
-      var(--orb-light) 78%,
+      color-mix(in srgb, var(--orange-light) 6%, transparent) 62%,
+      color-mix(in srgb, var(--orange-light) 18%, transparent) 78%,
       transparent 80%),
-    color-mix(in srgb, var(--surface) 55%, transparent);
+    color-mix(in srgb, var(--peach) 45%, transparent);
 }
 /* grain: SVG fractal noise, blended over the orb */
 .hero-orb::after {

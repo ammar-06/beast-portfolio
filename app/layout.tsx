@@ -22,7 +22,7 @@ export default function RootLayout({
   return (
     // Added 'scroll-smooth' for nice scrolling effects
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-bg text-text antialiased`}>
+      <body className={`${inter.className} bg-grad-page text-text antialiased`}>
         {/* The Navbar sits here, above all page content */}
         <Navbar />
         <ScrollFix />

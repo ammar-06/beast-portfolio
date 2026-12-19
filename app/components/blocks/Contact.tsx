@@ -53,7 +53,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="relative w-full py-16 md:py-24 px-6 md:px-12 overflow-hidden bg-transparent">
+    <section id="contact" className="relative w-full py-16 md:py-24 px-6 md:px-12 overflow-hidden bg-grad-footer">
       <div className="absolute top-0 left-0 w-full h-px bg-border"></div>
 
       <div className="relative z-10 max-w-lg mx-auto">
@@ -62,9 +62,9 @@ export const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border text-text-muted text-xs font-medium uppercase tracking-wider mb-6"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg border border-border text-text-muted text-xs font-medium uppercase tracking-wider mb-6"
             >
-                <span className="w-2 h-2 rounded-full bg-text animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
                 Available for new projects
             </motion.div>
             <motion.h2 
@@ -83,7 +83,7 @@ export const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="bg-surface border border-border rounded-3xl p-8 relative overflow-hidden group hover:border-border-strong transition-colors duration-500"
+            className="bg-grad-card border border-border shadow-card rounded-3xl p-8 relative overflow-hidden group hover:border-brand/40 transition-colors duration-500"
         >
             {isSuccess ? (
               <motion.div 
@@ -92,7 +92,7 @@ export const Contact = () => {
                 className="flex flex-col items-center justify-center py-10 text-center"
               >
                 <div className="w-20 h-20 bg-surface-2 rounded-full flex items-center justify-center mb-6 ring-1 ring-border">
-                  <CheckCircle className="w-10 h-10 text-text" />
+                  <CheckCircle className="w-10 h-10 text-accent" />
                 </div>
                 <h3 className="text-3xl font-bold text-text mb-2">Message Sent!</h3>
                 <p className="text-text-muted max-w-xs mx-auto mb-8">
@@ -100,7 +100,7 @@ export const Contact = () => {
                 </p>
                 <button 
                   onClick={() => setIsSuccess(false)}
-                  className="flex items-center gap-2 px-6 py-3 rounded-full bg-transparent text-text font-medium hover:bg-surface-2 transition-colors border border-border-strong"
+                  className="flex items-center gap-2 px-6 py-3 rounded-full bg-bg text-text font-medium hover:bg-surface-2 transition-colors border border-border"
                 >
                   <RefreshCcw className="w-4 h-4" />
                   Send another message
@@ -119,7 +119,7 @@ export const Contact = () => {
                               value={formData.name}
                               onChange={handleChange}
                               required
-                              className="w-full bg-surface-2 border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300"
+                              className="w-full bg-bg border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300"
                           />
                       </div>
                   </div>
@@ -135,7 +135,7 @@ export const Contact = () => {
                               value={formData.email}
                               onChange={handleChange}
                               required
-                              className="w-full bg-surface-2 border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300"
+                              className="w-full bg-bg border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300"
                           />
                       </div>
                   </div>
@@ -151,7 +151,7 @@ export const Contact = () => {
                               rows={4}
                               required
                               placeholder="Tell me about your project..."
-                              className="w-full bg-surface-2 border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300 resize-none"
+                              className="w-full bg-bg border border-border-strong text-text placeholder:text-text-muted rounded-xl pl-12 pr-4 py-3 hover:border-text-muted transition-all duration-300 resize-none"
                           />
                       </div>
                   </div>
@@ -160,7 +160,7 @@ export const Contact = () => {
                       <button 
                           type="submit"
                           disabled={isSubmitting}
-                          className="w-full flex items-center justify-center gap-2 bg-accent text-on-accent px-8 py-4 rounded-xl font-bold text-lg hover:bg-accent-hover hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent disabled:hover:scale-100"
+                          className="w-full flex items-center justify-center gap-2 bg-grad-cta text-on-accent px-8 py-4 rounded-xl font-bold text-lg hover:bg-grad-cta-hover hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-grad-cta disabled:hover:scale-100"
                       >
                           {isSubmitting ? (
                             <>
@@ -187,18 +187,18 @@ export const Contact = () => {
                 <a 
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=ammarofficial321@gmail.com"
                     target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-text border border-border-strong bg-transparent hover:bg-surface-2 transition-all duration-300 group text-sm"
+                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-text border border-border bg-bg hover:bg-surface-2 transition-all duration-300 group text-sm"
                 >
-                    <Mail className="w-4 h-4 text-text-muted group-hover:text-text transition-colors" />
+                    <Mail className="w-4 h-4 text-text-muted group-hover:text-accent transition-colors" />
                     Shoot me an Email
                 </a>
                 <a 
                     href="https://www.linkedin.com/in/ammar-ahmad2408/" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-text border border-border-strong bg-transparent hover:bg-surface-2 transition-all duration-300 group text-sm"
+                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-text border border-border bg-bg hover:bg-surface-2 transition-all duration-300 group text-sm"
                 >
-                    <Linkedin className="w-4 h-4 text-text-muted group-hover:text-text transition-colors" />
+                    <Linkedin className="w-4 h-4 text-text-muted group-hover:text-accent transition-colors" />
                     DM on LinkedIn
                 </a>
             </div>

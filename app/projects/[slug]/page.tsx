@@ -15,7 +15,7 @@ export default function ProjectDetail() {
   // Handle case where project doesn't exist
   if (!project) {
     return (
-      <div className="min-h-screen bg-bg flex items-center justify-center text-text">
+      <div className="min-h-screen bg-grad-page flex items-center justify-center text-text">
         <div className="text-center">
             <h2 className="text-2xl font-bold mb-4">Project Not Found</h2>
             <button onClick={() => router.back()} className="text-text underline-offset-4 hover:text-accent hover:underline">Go Back</button>
@@ -27,7 +27,7 @@ export default function ProjectDetail() {
   const Icon = project.icon;
 
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <div className="min-h-screen bg-grad-page text-text">
       
       {/* --- HEADER HERO SECTION --- */}
       <section className="relative pt-32 pb-20 px-6 overflow-hidden border-b border-border">
@@ -41,7 +41,7 @@ export default function ProjectDetail() {
 
             {/* Project Tagline & Icon */}
             <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 rounded-xl bg-surface border border-border">
+                <div className="p-3 rounded-xl bg-grad-card border border-border shadow-card">
                     <Icon className="w-8 h-8 text-text" />
                 </div>
                 <span className="text-lg font-bold tracking-wider uppercase text-text-muted">
@@ -57,7 +57,7 @@ export default function ProjectDetail() {
             {/* Tech Stack Pills */}
             <div className="flex flex-wrap gap-3">
                 {project.stack.map((tech, i) => (
-                    <span key={i} className="px-4 py-2 text-sm font-medium text-text-muted bg-surface border border-border rounded-lg">
+                    <span key={i} className="px-4 py-2 text-sm font-medium text-text-muted bg-bg border border-border rounded-lg">
                         {tech}
                     </span>
                 ))}
@@ -77,7 +77,7 @@ export default function ProjectDetail() {
                     initial={{ x: 0 }}
                     whileHover={{ scale: 1.02, x: 10 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="prose prose-invert max-w-none pl-6 border-l-2 border-border-strong hover:border-text-muted hover:bg-surface rounded-r-xl pr-4 py-2 cursor-default transition-colors"
+                    className="prose max-w-none pl-6 border-l-2 border-border-strong hover:border-text-muted hover:bg-surface-2 rounded-r-xl pr-4 py-2 cursor-default transition-colors"
                 >
                     <p className="text-xl text-text leading-relaxed m-0">
                         {project.problem}
@@ -94,7 +94,7 @@ export default function ProjectDetail() {
                         initial={{ x: 0 }}
                         whileHover={{ scale: 1.02, x: 10 }}
                         transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                        className="pl-6 border-l-2 border-text-muted hover:border-text hover:bg-surface rounded-r-xl pr-4 py-2 cursor-default mb-8 transition-colors"
+                        className="pl-6 border-l-2 border-text-muted hover:border-text hover:bg-surface-2 rounded-r-xl pr-4 py-2 cursor-default mb-8 transition-colors"
                     >
                         <p className="text-xl text-text leading-relaxed m-0">
                             {project.solution}
@@ -107,7 +107,7 @@ export default function ProjectDetail() {
                             <motion.div 
                                 key={i} 
                                 whileHover={{ scale: 1.03 }}
-                                className="flex gap-3 p-4 rounded-xl bg-surface border border-border hover:bg-surface-2 transition-colors"
+                                className="flex gap-3 p-4 rounded-xl bg-grad-card border border-border shadow-card hover:border-brand/40 transition-colors"
                             >
                                 <CheckCircle2 className="w-5 h-5 text-text-muted shrink-0" />
                                 <span className="text-text-muted text-sm font-medium">{feature}</span>
@@ -122,9 +122,9 @@ export default function ProjectDetail() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="p-8 rounded-3xl bg-surface border border-border text-center"
+                className="p-8 rounded-3xl bg-grad-card border border-border shadow-card text-center"
             >
-                <Cpu className="w-12 h-12 text-orb-light mx-auto mb-4" />
+                <Cpu className="w-12 h-12 text-brand mx-auto mb-4" />
                 <h3 className="text-text font-bold text-lg mb-2">Agentic Architecture</h3>
                 <p className="text-text-muted max-w-md mx-auto">
                     This system relies on event-driven orchestration handled via n8n and Python microservices.

@@ -13,7 +13,7 @@ export default function ProgressBar() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[3px] bg-text-muted origin-left z-[100]"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-grad-cta origin-left z-[100]"
       style={{ scaleX }}
     />
   );

@@ -76,7 +76,7 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
           {/* 3. WRAP WITH TILT COMPONENT */}
           {/* We added className="h-full" to Tilt to ensure layout stays correct */}
           <Tilt options={defaultTiltOptions} className="h-full">
-            <SpotlightCard className="group h-full bg-surface border border-border rounded-3xl p-8 overflow-hidden transition-colors duration-300 hover:bg-surface-2 hover:border-border-strong">
+            <SpotlightCard className="group h-full bg-grad-card border border-border shadow-card rounded-3xl p-8 overflow-hidden transition-colors duration-300 hover:border-brand/40">
                 
                 {/* The Rotating Icon */}
                 <div className="absolute -right-6 -bottom-6 opacity-5 group-hover:opacity-10 transition-all duration-500 transform group-hover:scale-110 rotate-12 text-text">
@@ -88,7 +88,7 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
                         <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-3">
                                 <div className="p-2 rounded-lg bg-surface-2 border border-border">
-                                    <Cpu className="w-5 h-5 text-text" />
+                                    <Cpu className="w-5 h-5 text-accent" />
                                 </div>
                                 <span className="text-sm font-bold uppercase tracking-wider text-text-muted">
                                     {project.tagline}
@@ -107,12 +107,12 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
 
                     <div className="flex flex-wrap gap-2 mt-auto">
                         {project.stack.slice(0, 3).map((tech: string, i: number) => (
-                            <span key={i} className="px-3 py-1.5 text-xs font-medium text-text-muted bg-bg border border-border rounded-md">
+                            <span key={i} className="px-3 py-1.5 text-xs font-medium text-text-muted bg-surface-2 border border-border rounded-md">
                                 {tech}
                             </span>
                         ))}
                         {project.stack.length > 3 && (
-                            <span className="px-3 py-1.5 text-xs font-medium text-text-muted bg-bg border border-border rounded-md">
+                            <span className="px-3 py-1.5 text-xs font-medium text-text-muted bg-surface-2 border border-border rounded-md">
                             +{project.stack.length - 3} more
                             </span>
                         )}
